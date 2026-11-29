@@ -197,7 +197,7 @@
     {
       "id": "AC-006",
       "mandatory": true,
-      "description": "Exact HEAD Canonical CI, Phase A/PostgreSQL, Step57, Step58, CodeQL and three analyses PASS, deterministic Merge Policy PASS, active exact artifact Scope Lock, protected merge, exact-SHA postmerge + provider CodeQL PASS, terminal RELEASED before Stage70 final closure",
+      "description": "Exact HEAD Canonical CI, Phase A/PostgreSQL, Step57 and all available CodeQL provider analyzers PASS, with aggregate CodeQL neutral acceptable only for docs-only non-code differences. Existing successful Stage70-I exact-HEAD Step58 browser/Axe evidence and postmerge verification are inherited as bounded unchanged-code dependency; Step58 path-filtered workflow is not triggered for docs-only Stage70-J. Deterministic Merge Policy PASS, active exact-artifact Scope Lock, protected merge, exact-SHA postmerge + provider CodeQL PASS, terminal RELEASED before final Step70 closure; no fabricated CI runs.",
       "verification": "governed_merge"
     }
   ],

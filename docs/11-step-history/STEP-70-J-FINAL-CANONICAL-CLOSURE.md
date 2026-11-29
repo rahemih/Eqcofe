@@ -56,7 +56,7 @@ Stage70-J is **documentation and governance only**. Authorized writes are precis
 ## Required terminal audit sequence for J
 
 1. Confirm protected `main` base equals `0145aa4c89df7766950c2967d9a12301abfc741f`; no concurrent changes or overlap.
-2. Run exact PR HEAD Canonical CI, Phase A/PostgreSQL, Step57 prototype, Step58 browser-quality, CodeQL aggregate and all three analyzers; require success for each.
+2. Run exact PR HEAD Canonical CI, Phase A/PostgreSQL, Step57 prototype, and provider CodeQL analyses as applicable to the documentation-only changes. Step58 browser-quality is **path-filtered to Storefront/design files** and is not scheduled for this docs-only PR; retain Stage70-I exact-HEAD Step58 SUCCESS #46147596917 and merged-source postmerge PASS as the applicable unchanged-UI evidence. CodeQL aggregate may be NEUTRAL for documentation-only diffs; require all actually generated analyzer checks to succeed. Never fabricate a missing browser run or claim a neutral aggregate is a success.
 3. Obtain deterministic Merge Policy `REVIEW:PASS` and actual provider Artifact SHA256 for exact HEAD. Post `LOCK:ACTIVE` with exact HEAD/base/allowlisted paths; re-run controller until it accepts the lock and returns `merge_eligible=true`.
 4. Use **only** official `Merge Policy Enforcement` workflow_dispatch from protected `main` with `pr_number=<the Stage70-J PR number>`. Direct merge or policy bypass prohibited.
 5. Verify exact two-parent merge SHA, postmerge job PASS and all three CodeQL provider analyses on resulting merge SHA.
