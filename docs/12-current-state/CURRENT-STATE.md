@@ -1,16 +1,29 @@
 # EQCOFE Current State
 
 ## Trusted state date
-**2026-10-24**
+**2026-11-29 — Stage70-J verified starting baseline; final closure pending**
 
 ## Official repository
 - Repository: `rahemih/Eqcofe`
 - Default/canonical branch: `main`
 - Historical repository: `rahemih/digikala-clone` — historical/recovery evidence only; not canonical application source.
 
-## Current Step 69 position
+## Current Step 70 position — 2026-11-29 (governed closure candidate)
 
-**Step 69 — Pricing, FX & Excel Administration — `CLOSED / FINAL CANONICAL PASS`.** Final closure PR #378 merged to protected canonical `main@f9cede6b02f883396de59a2c93d7a48e94971766`; exact-SHA Canonical CI #2112, Phase A #1611 and CodeQL #1258 passed, terminal Lock `6383476124` was released, and Linear `HOS-73` is Done. Step 70 is now authorized as `NEXT / NOT_STARTED`.
+**Step70 — Inventory, Procurement & POS Administration: ACTIVE / STAGES A–I CANONICAL_COMPLETE; Stage J IN_PROGRESS / NOT_CANONICAL.** Last verified protected `main` baseline is `0145aa4c89df7766950c2967d9a12301abfc741f`, the successful [PR #438](https://github.com/rahemih/Eqcofe/pull/438) merge, not a Step70-J completion commit. Linear `HOS-74` remains **In Progress**. Final Step70 closure is conditional on a separately protected Stage70-J merge, exact-SHA postmerge and provider CodeQL results, terminal Stage-J Lock release and final governance sync.
+
+Verified stage-final lineage and released-lock evidence (not inferred from local notes): A #381/#6397857754, B #382/#6435828755, C #383/#6436076540, D #384/#6437551035, E #385/#6440192366, F #386/#6465016528, G #421/#7078287921, H #437/#7239160315 and I #438/#7252283427. The G and H stage finality depends on their bounded HIGH security/governance successor PRs (detailed in `docs/11-step-history/STEP-70-J-FINAL-CANONICAL-CLOSURE.md`).
+
+The source-proven product result includes Inventory/warehouse movement/adjustment, reservation/allocation, supplier/PR/PO, goods receipt/landed cost/invoice/returns, POS scan/sale, offline capture/sync and reconciliation through **16 source-backed Admin production SSR destinations** with explicit Backend authority. Stage70-I browser acceptance proved Persian RTL, 6 widths (320/360/600/840/1200/1440), 60 Axe checks and security negative cases. **POS store/register/shift and POS-order endpoints remain design-only NO_ACTION; they are not implemented.** No fabricated permission or workflow is authorized.
+
+Official Step70-I dispatch [#46235846439](https://github.com/rahemih/Eqcofe/actions/runs/46235846439) had exact-merge postmerge PASS; push-main CodeQL [#46235870031](https://github.com/rahemih/Eqcofe/actions/runs/46235870031) passed all 3 analyses at `0145aa4c89df7766950c2967d9a12301abfc741f`. See terminal [LOCK:RELEASED #7252283427](https://github.com/rahemih/Eqcofe/pull/438#issuecomment-7252283427). Old #387 is closed unmerged and supplanted by #421; unrelated pending dependency PRs and old automation issue are not the Step70 closure gate.
+
+**Step71**: PLANNED / BLOCKED / NOT_STARTED. A fully verified and released Step70-J may authorize a subsequent Step71 planning handoff, but this candidate does not implement or start Step71. Graph/Graphify stays retired.
+
+
+## Historical Step 69 position (terminal predecessor; superseded for live execution)
+
+**Step 69 — Pricing, FX & Excel Administration — `CLOSED / FINAL CANONICAL PASS`.** Final closure PR #378 merged to protected canonical `main@f9cede6b02f883396de59a2c93d7a48e94971766`; exact-SHA Canonical CI #2112, Phase A #1611 and CodeQL #1258 passed, terminal Lock `6383476124` was released, and Linear `HOS-73` is Done. At that historical Step69 closure snapshot, Step70 was authorized as `NEXT / NOT_STARTED`; see the current Stage70-J position above.
 
 | Stage | PR | Canonical merge | Terminal Lock | State |
 | --- | ---: | --- | ---: | --- |

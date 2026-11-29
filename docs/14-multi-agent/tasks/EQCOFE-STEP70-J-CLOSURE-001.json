@@ -1,0 +1,207 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-STEP70-J-CLOSURE-001",
+  "title": "Step70-J final canonical verification, documentation reconciliation and Step71 handoff gate",
+  "description": "MEDIUM documentation/governance-only final Step70 closure candidate after verified protected Step70-I PR #438 merge and terminal lock release. Audit exact GitHub stage-final A–I PRs, security/governance HIGH successor pathways and 16 actually supported Admin production SSR destinations; reconcile stale current-state, roadmap and chat-handoff records. No release or Step71 execution claim until separate exact-artifact lock, protected official dispatch, exact merge SHA postmerge and CodeQL, terminal lock and Linear HOS-74 synchronization. No runtime, API, DB, dependency, workflow, security, product-design or autonomous-agent change.",
+  "risk": "MEDIUM",
+  "risk_floor": "MEDIUM",
+  "owner": "PRODUCT_DESIGN",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "0145aa4c89df7766950c2967d9a12301abfc741f"
+  },
+  "scope": {
+    "read": [
+      "apps/admin/**",
+      "apps/storefront/package.json",
+      "contracts/http/openapi.yaml",
+      "src/generated/openapi.ts",
+      "docs/11-step-history/**",
+      "docs/12-current-state/**",
+      "docs/14-multi-agent/**",
+      ".github/workflows/**"
+    ],
+    "write": [
+      "docs/11-step-history/STEP-70-J-FINAL-CANONICAL-CLOSURE.md",
+      "docs/12-current-state/MASTER-ROADMAP.md",
+      "docs/12-current-state/CURRENT-STATE.md",
+      "docs/12-current-state/CHAT-HANDOFF.md",
+      "docs/14-multi-agent/tasks/EQCOFE-STEP70-J-CLOSURE-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "test/**",
+      "scripts/**",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "docs/13-product-design/**",
+      "graphify-out/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-STEP70-J-CLOSURE-001-01"
+  ],
+  "human_gate_required": false,
+  "token_budget": {
+    "expected_max": 38000,
+    "soft_alert": 65000,
+    "hard_cap": 94000
+  },
+  "task_risk_rules": [
+    {
+      "id": "STEP70_J_FINAL_CANONICAL_DOCS_MEDIUM",
+      "risk": "MEDIUM",
+      "paths": [
+        "docs/11-step-history/STEP-70-J-FINAL-CANONICAL-CLOSURE.md",
+        "docs/12-current-state/MASTER-ROADMAP.md",
+        "docs/12-current-state/CURRENT-STATE.md",
+        "docs/12-current-state/CHAT-HANDOFF.md",
+        "docs/14-multi-agent/tasks/EQCOFE-STEP70-J-CLOSURE-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70-I integrated Admin acceptance PR #438",
+      "required_state": "CANONICAL_COMPLETE",
+      "observed_state": "CANONICAL_COMPLETE",
+      "merge_sha": "0145aa4c89df7766950c2967d9a12301abfc741f",
+      "postmerge_run": 46235846439,
+      "postmerge_codeql_run": 46235870031,
+      "terminal_evidence_comment": 7252283427,
+      "blocking": false
+    }
+  ],
+  "evidence": {
+    "linear_issue": "HOS-74",
+    "github_issue": 422,
+    "graph_state": "RETIRED_AND_OUT_OF_SCOPE",
+    "verified_stage_final_lineage": [
+      {
+        "stage": "70-A",
+        "pr": 381,
+        "merge_sha": "017475977c0377d42a668c84647eff1b3c9097b9",
+        "terminal_lock_release_comment": 6397857754
+      },
+      {
+        "stage": "70-B",
+        "pr": 382,
+        "merge_sha": "4a98b9b856233ec01fff4472163b37644d911ce6",
+        "terminal_lock_release_comment": 6435828755
+      },
+      {
+        "stage": "70-C",
+        "pr": 383,
+        "merge_sha": "7d7b1468e33b0ec0c7e0e47061e50bb63e72374c",
+        "terminal_lock_release_comment": 6436076540
+      },
+      {
+        "stage": "70-D",
+        "pr": 384,
+        "merge_sha": "acbb8e35a29bdffec27d1ea9d7ce12ea4c402a01",
+        "terminal_lock_release_comment": 6437551035
+      },
+      {
+        "stage": "70-E",
+        "pr": 385,
+        "merge_sha": "5d2dbd3acdde3c993253e30391cf3701b3c84ba8",
+        "terminal_lock_release_comment": 6440192366
+      },
+      {
+        "stage": "70-F",
+        "pr": 386,
+        "merge_sha": "946ccb63ed210305b0ced2fb12143944ff37b796",
+        "terminal_lock_release_comment": 6465016528
+      },
+      {
+        "stage": "70-G",
+        "pr": 421,
+        "merge_sha": "f7291716fe319138e79fe9934654f708f2479231",
+        "terminal_lock_release_comment": 7078287921
+      },
+      {
+        "stage": "70-H",
+        "pr": 437,
+        "merge_sha": "2a7a0151af2bc4f1aa29c61f8c2511a36f761ca0",
+        "terminal_lock_release_comment": 7239160315
+      },
+      {
+        "stage": "70-I",
+        "pr": 438,
+        "merge_sha": "0145aa4c89df7766950c2967d9a12301abfc741f",
+        "terminal_lock_release_comment": 7252283427
+      }
+    ],
+    "stage70_i_exact_head": "fea818ce77966fbbdc82dc261e52447d9d74de14",
+    "stage70_i_artifact_sha256": "77987931856f4be8bddee5660021aa273dc70a348aee059281989818767cb20b",
+    "stage70_i_protected_merge": "0145aa4c89df7766950c2967d9a12301abfc741f",
+    "stage70_i_merge_policy_dispatch_run": 46235846439,
+    "stage70_i_postmerge_verify_job": 141261662669,
+    "stage70_i_codeql_push_run": 46235870031,
+    "actual_admin_ssr_route_count": 16,
+    "source_proven_pos_operations": 11,
+    "blocked_design_only_pos": "AD-E-09 store/register/shift and POS-order creation NO_ACTION",
+    "excluded_tasks": [
+      "old superseded unmerged #387",
+      "unrelated pending dependency PRs #289/#290/#393/#423",
+      "pending legacy workflow issue #410",
+      "off/optional automation issue #409",
+      "Step71 implementation or kickoff",
+      "production launch readiness or new external assurance attestation"
+    ],
+    "governance_notes": [
+      "Do not claim independent human security review on owner-accepted HIGH internal-assurance pathways",
+      "Exact-HEAD, Artifact and Scope Lock evidence must be new for Stage70-J",
+      "HOS-74 stays In Progress until Stage-J terminal protected closure"
+    ]
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "mandatory": true,
+      "description": "Verify every Stage70 A-I final PR merged and released with exact GitHub SHA and terminal gate evidence, including G/H HIGH subwork with no recycled owner approvals",
+      "verification": "provider_stage_lineage"
+    },
+    {
+      "id": "AC-002",
+      "mandatory": true,
+      "description": "Reconcile canonical Roadmap/Current-State/Chat-Handoff from stale Step70 NEXT to exact Stage70-J ACTIVE and conditional final closure; do not prematurely mark Step70 closed or HOS-74 Done",
+      "verification": "document_state_reconciliation"
+    },
+    {
+      "id": "AC-003",
+      "mandatory": true,
+      "description": "Document 16 supported Inventory/Procurement/POS Admin SSR routes and preserve NO_ACTION design-only POS store/register/shift/order operations, backend security authority, and 60 Axe audited stage I scope",
+      "verification": "source_boundary_audit"
+    },
+    {
+      "id": "AC-004",
+      "mandatory": true,
+      "description": "Do not modify runtime, API/OpenAPI, database, security workflows, dependencies, design semantics, Graphify or implement/enter Step71; leave EQCOFE autonomy disabled",
+      "verification": "scope_lock_validation"
+    },
+    {
+      "id": "AC-005",
+      "mandatory": true,
+      "description": "Regenerate Task Catalog exactly and preserve all existing Task Contract entries; no catalog drift",
+      "verification": "task_catalog_check"
+    },
+    {
+      "id": "AC-006",
+      "mandatory": true,
+      "description": "Exact HEAD Canonical CI, Phase A/PostgreSQL, Step57, Step58, CodeQL and three analyses PASS, deterministic Merge Policy PASS, active exact artifact Scope Lock, protected merge, exact-SHA postmerge + provider CodeQL PASS, terminal RELEASED before Stage70 final closure",
+      "verification": "governed_merge"
+    }
+  ],
+  "external_gate_evidence": [],
+  "process_improvement_links": [],
+  "incident_links": []
+}
