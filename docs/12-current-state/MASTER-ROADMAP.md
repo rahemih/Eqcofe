@@ -1,12 +1,12 @@
 # EQCOFE — Complete Master Execution Roadmap
 
-**Roadmap version:** 3.66 — Step-69 Final Closure / Step-70 Handoff
-**Effective date:** 2026-10-24
+**Roadmap version:** 3.67 — Step70-J Final Canonical Closure Review (no Step71 execution)
+**Effective date:** 2026-11-29 (Stage70-J candidate, not yet terminal)
 **Canonical repository:** `rahemih/Eqcofe`  
 **Canonical branch:** `main`  
 **Verified Step-44 code baseline:** `b239dfe825b615f36caf2e26cc7abc80c70d349c`
 
-> This is the canonical end-to-end execution map for EQCOFE. Phase A (Steps 1–28) is `CLOSED / FINAL GATE PASS` by current canonical verification. For historical Steps 1–27, exact original labels/closure lineage remain `Historical Attribution: UNVERIFIED`; Step 28 remains `Historical Attribution: PARTIAL`. Current-baseline verification does not prove recovered historical provenance. Steps 29–67 retain their established canonical status. Step 68 — Catalog & Media Administration is `CLOSED / FINAL CANONICAL PASS` through final closure PR #369 / `2eb803d8b2e8ee0eb247818d6bff3d871b71eefc`. Step 69 — Pricing, FX & Excel Administration is `CLOSED / FINAL CANONICAL PASS` after Stage 69-I completes its terminal documentation/governance transport; Stages 69-A–69-H are already canonical through PR #377 / `1f1cd76f2336f868af89b5a2690ae63d3b2df702`. Step 70 — Inventory, Procurement & POS Administration becomes `NEXT / NOT_STARTED` only after the Step-69-I protected merge, exact-SHA postmerge verification and terminal Lock release. Graph/Graphify remains retired from active project governance and is not a gate, dependency, evidence requirement or Definition-of-Done item.
+> This is the canonical end-to-end execution map for EQCOFE. Phase A (Steps 1–28) is `CLOSED / FINAL GATE PASS` by current canonical verification. For historical Steps 1–27, exact original labels/closure lineage remain `Historical Attribution: UNVERIFIED`; Step 28 remains `Historical Attribution: PARTIAL`. Current-baseline verification does not prove recovered historical provenance. Steps 29–67 retain their established canonical status. Step 68 — Catalog & Media Administration is `CLOSED / FINAL CANONICAL PASS` through final closure PR #369 / `2eb803d8b2e8ee0eb247818d6bff3d871b71eefc`. Step 69 — Pricing, FX & Excel Administration is `CLOSED / FINAL CANONICAL PASS` after Stage 69-I completes its terminal documentation/governance transport; Stages 69-A–69-H are already canonical through PR #377 / `1f1cd76f2336f868af89b5a2690ae63d3b2df702`. Step 70 — Inventory, Procurement & POS Administration is ACTIVE: stages A–I are terminally merged and locked/released through PR #438 at protected `main@0145aa4c89df7766950c2967d9a12301abfc741f`; Stage70-J final documentation/governance closure is underway but NOT CANONICAL. Step71 remains PLANNED / BLOCKED / NOT STARTED until Stage70-J protected merge, exact-SHA postmerge verification, terminal lock release and governance sync. Graph/Graphify remains retired from active project governance and is not a gate, dependency, evidence requirement or Definition-of-Done item.
 
 ## Status legend
 - `RECONSTRUCTED-HISTORY`: normalized historical description; exact historical step attribution is not proven.
@@ -440,8 +440,15 @@ Stage 69-H integrated production SSR plus Chromium/Axe acceptance covers Persian
 
 69-I is documentation/governance-only and becomes effective only after its own protected merge, exact-SHA postmerge verification and terminal Lock release.
 
-## Step 70 — Inventory, Procurement & POS Administration — `NEXT / NOT_STARTED after terminal 69-I transport`
-Implement the source-proven Step56-D AD-D-06..18 inventory/stock/reserve, procurement/supplier/purchase-order and POS/reconciliation administration. Step70 implementation is authorized only after terminal Step69-I protected merge, exact-SHA postmerge verification and Lock release.
+## Step 70 — Inventory, Procurement & POS Administration — `ACTIVE / A–I CANONICAL_COMPLETE / J CLOSURE CANDIDATE`
+The inherited Step69-I authorization condition has been satisfied. Step70-A–I are now verified canonical on GitHub through the final protected [PR #438](https://github.com/rahemih/Eqcofe/pull/438) merge `0145aa4c89df7766950c2967d9a12301abfc741f`, with official postmerge [#46235846439](https://github.com/rahemih/Eqcofe/actions/runs/46235846439), exact merge-SHA [CodeQL #46235870031](https://github.com/rahemih/Eqcofe/actions/runs/46235870031) and terminal [Lock release #7252283427](https://github.com/rahemih/Eqcofe/pull/438#issuecomment-7252283427).
+
+- `70-A` #381 handoff; `70-B` #382 contract; `70-C` #383 shared Admin; `70-D` #384 inventory; `70-E` #385 flows; `70-F` #386 suppliers/PR/PO; `70-G` #421 settlement successor; `70-H` #437 POS final successor (bounded security/governance PRs #428/#426/#424/#436/#434); `70-I` #438 integrated acceptance, all stage-final Lock RELEASED.
+- Runtime authority remains limited to proven Inventory/Procurement `AD-D-06..18` and POS `AD-E-10/11`, 16 actual Admin SSR routes. `AD-E-09` store/register/shift/POS-order operations are NO_ACTION design-only and may not be counted as implemented.
+- `70-J` MEDIUM final canonical audit: source/gate lineage, `MASTER-ROADMAP`, `CURRENT-STATE`, `CHAT-HANDOFF`, terminal Task Contract/catalog; *documentation-only*. Its PR, exact-head gate success, active lock, official protected merge, exact-merge postmerge + three CodeQL checks and terminal Lock release are required **before** declaring Step70 closed or Linear HOS-74 Done.
+- Unrelated pending dependency PRs / old agent-or-dispatch issues are tracked independently and do not manufacture runtime readiness or grant exception to branch protection. Graph/Graphify retired.
+
+**Step71 is PLANNED / BLOCKED / NOT_STARTED.** It may become NEXT/NOT_STARTED only after verified 70-J closeout; this document does not initiate it.
 
 ## Step 71 — Orders, Payments, Fulfillment & After-Sales Administration — `PLANNED`
 Implement order/payment/fulfillment operational views, tracking/pickup, refund controls, returns/warranty decisions and exception handling.
@@ -528,16 +535,16 @@ Evolve architecture, integrations and product capabilities based on production e
 
 # Current Position
 
-- **Last fully closed step:** Step 69 — Pricing, FX & Excel Administration — final closure PR #378 / `f9cede6b02f883396de59a2c93d7a48e94971766`.
+- **Last fully closed step:** Step 69 — Pricing, FX & Excel Administration — final closure PR #378 / `f9cede6b02f883396de59a2c93d7a48e94971766`. Stage70-J is a pending final gate, not a closed top-level step.
 - **Phase A:** CLOSED / FINAL GATE PASS — Steps 1–28 are COMPLETE / VERIFIED BY CURRENT CANONICAL BASELINE; historical attribution remains UNVERIFIED for Steps 1–27 and PARTIAL for Step 28.
 - **Step 49 closure:** CLOSED / FINAL GATE PASS after A11 audit.
-- **Active step:** None; Step 69 is terminally closed and Step 70 has not yet started.
-- **Next approved step:** Step 70 — Inventory, Procurement & POS Administration — `AUTHORIZED / NEXT / NOT_STARTED`.
+- **Active step:** Step 70 — Inventory, Procurement & POS Administration; stages A–I terminally complete on main through PR #438, Stage70-J closure PR in progress / NOT_CANONICAL.
+- **Next approved substep:** Stage70-J — final canonical docs/governance closure. Step71 remains PLANNED/BLOCKED/NOT_STARTED pending final terminal Stage70-J.
 - **Graph/Graphify:** RETIRED / OUT OF SCOPE; no live graph gate remains.
 - **Backend feature-completion horizon:** Step 52.
 - **UI/UX design begins:** Step 53.
 - **Storefront implementation begins:** Step 58.
-- **Admin frontend foundation:** Step 67 is closed; Catalog & Media administration is closed in Step 68; Pricing/FX/Excel administration is fully closed in Step 69; Inventory/Procurement/POS administration is authorized next at Step 70.
+- **Admin frontend foundation:** Step 67 is closed; Catalog & Media administration is closed in Step 68; Pricing/FX/Excel administration is fully closed in Step 69; Inventory/Procurement/POS Admin stages A–I are canonical in Step70; Stage70-J is the pending final closure gate.
 - **Real provider integration phase:** Step 74.
 - **Production-readiness gate begins:** Step 79.
 - **Soft launch:** Step 88.

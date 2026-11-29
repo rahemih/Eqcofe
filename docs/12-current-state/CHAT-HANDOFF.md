@@ -12,6 +12,18 @@
 
 Conversation history is supporting context only. It must not override current canonical GitHub evidence.
 
+## Current handoff snapshot — 2026-11-29 (Stage70-J closure candidate)
+
+- Canonical repository: `rahemih/Eqcofe` / protected `main`.
+- Latest verified protected SHA: `0145aa4c89df7766950c2967d9a12301abfc741f`; [PR #438](https://github.com/rahemih/Eqcofe/pull/438) Stage70-I terminal merge + postmerge [run #46235846439](https://github.com/rahemih/Eqcofe/actions/runs/46235846439), exact-merge three CodeQL analyses [#46235870031](https://github.com/rahemih/Eqcofe/actions/runs/46235870031), and terminal LOCK:RELEASED #7252283427.
+- **Last fully closed top-level Step: 69. Current active top-level Step: 70; 70-A through 70-I CANONICAL_COMPLETE.** The next and final Stage70 task is **70-J MEDIUM documentation/governance closure**, not yet canonical.
+- Stage-final GitHub lineage: A #381, B #382, C #383, D #384, E #385, F #386, G #421, H #437 (subscopes #428/#426/#424/#436/#434), I #438. Detailed per-PR SHA/released-lock and guarded HIGH evidence: `docs/11-step-history/STEP-70-J-FINAL-CANONICAL-CLOSURE.md`.
+- Frozen scope: 13 Inventory/Procurement Admin surfaces AD-D-06..18 and 2 POS surfaces AD-E-10/11, 16 supported production SSR destinations, Persian RTL and strict responsive/a11y browser acceptance. Design-only AD-E-09 POS store/register/shift/Pos-order remain NO_ACTION, not runtime routes.
+- Security: Backend scopes/RBAC/Step-Up/idempotency stay authoritative; HIGH internal assurance is *owner-accepted risk*, not independent human security attestation. Do not bypass branch protection or merge manually.
+- Linear `HOS-74` remains **In Progress** until exact Stage70-J protected merge/postmerge/CodeQL + terminal Lock and final status synchronization. The historical #387 candidate is closed unmerged and superseded by #421.
+- **Step71 remains PLANNED / BLOCKED / NOT STARTED**; do not start it. Only after verified Stage70-J closure can a Step71 handoff become NEXT (planning only).
+- EQCOFE automation remains off at owner's direction. No TinyFish or paid agent; use the direct connected GitHub connector. Graph/Graphify is retired.
+
 ## Phase A canonical closure snapshot
 
 - Phase A — Steps 01–28: **CLOSED / FINAL GATE PASS**.
@@ -26,7 +38,7 @@ Conversation history is supporting context only. It must not override current ca
 - Valid blocker: NONE.
 - This closure proves current canonical behavior; it does not convert current verification into historical provenance.
 
-## Current handoff snapshot — 2026-10-24
+## Historical handoff snapshot — 2026-10-24 (superseded by Stage70-J)
 
 - Official repository / canonical branch: `rahemih/Eqcofe` / `main`.
 - Canonical Step-69 closure baseline: `f9cede6b02f883396de59a2c93d7a48e94971766` (PR #378).
