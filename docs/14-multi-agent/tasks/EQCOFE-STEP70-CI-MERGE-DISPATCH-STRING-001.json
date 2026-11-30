@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001",
+  "title": "Post-Step70 HIGH maintenance — protected Merge Policy dispatch string input fix",
+  "description": "Clean current-main successor to historical draft PR #411. Fix workflow_dispatch number-to-decimal checkout regression without bypassing Merge Policy. Historical PR #408 and Step70 A–J are already terminal; no redispatch of #408 and no Step71 implementation. Exact-head CI, independent security assessment or separately owner-accepted qualified internal path, immutable artifact Scope Lock, separate owner Human Gate, official protected merge and exact-SHA postmerge verification are required.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "DEVOPS_ENGINEERING",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "4efcb058ba56e350cf356d8810163897d230bfde"
+  },
+  "scope": {
+    "read": [
+      ".github/workflows/merge-policy.yml",
+      "test/multi-agent/**",
+      "docs/14-multi-agent/**",
+      "scripts/multi-agent/**"
+    ],
+    "write": [
+      ".github/workflows/merge-policy.yml",
+      "test/multi-agent/merge-policy-workflow.test.mjs",
+      "docs/14-multi-agent/tasks/EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/phase-a-verification.yml",
+      "scripts/multi-agent/merge-policy-controller.mjs",
+      "src/**",
+      "apps/**",
+      "database/**",
+      "contracts/**",
+      "package.json",
+      "pnpm-lock.yaml",
+      "docs/12-current-state/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001-02"
+  ],
+  "human_gate_required": true,
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "token_budget": {
+    "expected_max": 12000,
+    "soft_alert": 18000,
+    "hard_cap": 36000
+  },
+  "max_repair_cycles": 2,
+  "task_risk_rules": [
+    {
+      "id": "STEP70_CI_MERGE_DISPATCH_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        ".github/workflows/merge-policy.yml",
+        "test/multi-agent/merge-policy-workflow.test.mjs",
+        "docs/14-multi-agent/tasks/EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Historical PR #408 protected merge and Scope Lock RELEASED",
+      "required_state": "CANONICAL_COMPLETE",
+      "observed_state": "CANONICAL_COMPLETE",
+      "blocking": false
+    },
+    {
+      "item": "Step70-J protected merge and HOS-74 Done",
+      "required_state": "CLOSED",
+      "observed_state": "CLOSED",
+      "blocking": false
+    },
+    {
+      "item": "Fresh HIGH exact-head technical/security/owner gates and protected merge",
+      "required_state": "COMPLETE_BEFORE_MERGE",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "evidence": {
+    "linear_issue": "HOS-74",
+    "github_issue": "https://github.com/rahemih/Eqcofe/issues/410",
+    "failing_runs": [
+      "44475292468",
+      "44475350442",
+      "44477629192"
+    ],
+    "main_base_sha": "4efcb058ba56e350cf356d8810163897d230bfde",
+    "previous_approval_not_inherited_from_pr_408": true,
+    "generated_catalog": "REGENERATED_IN_SUCCESSOR_BRANCH; MUST PASS PROVIDER CHECK",
+    "stage": "FRESH_MAIN_POST_GOVERNANCE_NO_OWNER_APPROVAL",
+    "supersedes_unmerged_pr": 411,
+    "step70_state": "CLOSED_NO_REOPEN",
+    "step71": "NOT_STARTED",
+    "pr_metadata_preflight": "PR body exact Task Contract reference restored; new head reruns immutable provider validations",
+    "owner_assurance_governance_pr_446_merge_sha": "4efcb058ba56e350cf356d8810163897d230bfde",
+    "owner_approval_not_inherited": true,
+    "rebased_from_draft_head": "bbf930c41283d4b55afec23ea83111f806bb37a1",
+    "previous_base_sha": "5f91657114f094a43725df621818bd91ee6c4270"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Validate positive integer string PR number before checkout, including decimal/negative/zero rejection.",
+      "verification": "node --test test/multi-agent/merge-policy-workflow.test.mjs",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Checkout, GitHub PR API, merge controller, postmerge failure reporter use only github.event.inputs.pr_number or validated PR_NUMBER.",
+      "verification": "node --test test/multi-agent/merge-policy-workflow.test.mjs",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "No reduction of required checks, risk, locks, permissions or exact-SHA postmerge validation.",
+      "verification": "diff_and_security_review",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "Rebuild the exact Task Catalog on postclosure canonical main and pass deterministic catalog validation; no overlapping ACTIVE Scope Locks.",
+      "verification": "docs_automation_catalog_check_and_scope_lock",
+      "mandatory": true
+    },
+    {
+      "id": "AC-005",
+      "description": "All required GitHub CI, security and exact-artifact Human Gate before protected merge.",
+      "verification": "provider_exact_head_merge_policy",
+      "mandatory": true
+    },
+    {
+      "id": "AC-006",
+      "description": "After separate exact-artifact owner approval and provider gates, official protected dispatch must merge this successor and verify exact-SHA postmerge and CodeQL; PR #408 must never be rerun.",
+      "verification": "official_workflow_dispatch_postmerge",
+      "mandatory": true
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "artifact_bound_gates": [
+      "SECURITY",
+      "HUMAN",
+      "LOCK"
+    ],
+    "provider_bound_gates": [
+      "REVIEW",
+      "VERIFICATION"
+    ],
+    "trusted_github_transport_login": "rahemih",
+    "rule": "This clean HIGH maintenance successor requires its own exact-artifact security, owner risk if internal assurance is chosen, later Human Gate, Lock and provider checks. Prior PR 408/411 evidence is not transferable."
+  },
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "POST_STEP70_EXACT_TASK_ALLOWLIST_CANONICAL_VIA_PR_446; NEW_PER_ARTIFACT_INTERNAL_SECURITY_OWNER_RISK_HUMAN_REQUIRED"
+  }
+}
