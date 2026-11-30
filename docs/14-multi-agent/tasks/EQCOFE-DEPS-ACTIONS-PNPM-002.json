@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-DEPS-ACTIONS-PNPM-002",
+  "title": "Post-Step70 HIGH maintenance — pin pnpm/action-setup 6.1.0 in four workflows",
+  "description": "Clean current-main successor to Dependabot PR #289; update only four pinned workflow setup-action references. Do not change CI policy, merge permissions, Step70 release, runtime source, dependencies or Step71. Exact-head CI/security/owner Human Gate and protected merge required.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "BACKEND",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "8bd896f39c8a0062258a46ab10410e3df8c51b94"
+  },
+  "scope": {
+    "read": [
+      ".github/workflows/**",
+      "docs/14-multi-agent/**",
+      "test/multi-agent/**"
+    ],
+    "write": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/merge-policy.yml",
+      ".github/workflows/phase-a-verification.yml",
+      ".github/workflows/step58-storefront-quality.yml",
+      "docs/14-multi-agent/tasks/EQCOFE-DEPS-ACTIONS-PNPM-002.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md",
+      "docs/13-product-design/step56-admin-ux-contract.json",
+      "docs/13-product-design/step56-foundation/A/manifest.json",
+      "docs/13-product-design/step56-admin-shell-wireframes.json",
+      "docs/13-product-design/step56-catalog-media-wireframes.json",
+      "docs/13-product-design/step56-pricing-inventory-wireframes.json",
+      "docs/13-product-design/step56-commerce-operations-wireframes.json",
+      "docs/13-product-design/step56-customers-growth-wireframes.json",
+      "docs/13-product-design/step56-management-security-wireframes.json",
+      "docs/13-product-design/step56-wireframes/B/manifest.json",
+      "docs/13-product-design/step56-wireframes/C/manifest.json",
+      "docs/13-product-design/step56-wireframes/D/manifest.json",
+      "docs/13-product-design/step56-wireframes/E/manifest.json",
+      "docs/13-product-design/step56-wireframes/F/manifest.json",
+      "docs/13-product-design/step56-wireframes/G/manifest.json",
+      "docs/13-product-design/step56-final-audit.json",
+      "docs/13-product-design/step56-final-audit/manifest.json",
+      "docs/13-product-design/step57-high-fidelity-contract.json"
+    ],
+    "forbidden": [
+      "src/**",
+      "apps/**",
+      "database/**",
+      "contracts/**",
+      "package.json",
+      "pnpm-lock.yaml",
+      "scripts/**",
+      "docs/12-current-state/**",
+      "docs/13-product-design/step57-prototype/**",
+      "docs/13-product-design/generated/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-DEPS-ACTIONS-PNPM-002-02"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 20000,
+    "soft_alert": 32000,
+    "hard_cap": 64000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "PNPM_WORKFLOW_ACTION_UPDATE_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/merge-policy.yml",
+        ".github/workflows/phase-a-verification.yml",
+        ".github/workflows/step58-storefront-quality.yml",
+        "docs/14-multi-agent/tasks/EQCOFE-DEPS-ACTIONS-PNPM-002.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70-J canonical closure",
+      "required_state": "CLOSED",
+      "observed_state": "CLOSED",
+      "blocking": false
+    },
+    {
+      "item": "New risk HIGH exact-head security and owner approval",
+      "required_state": "COMPLETE_BEFORE_MERGE",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "evidence": {
+    "supersedes_dependabot_pr": 289,
+    "expected_files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/merge-policy.yml",
+      ".github/workflows/phase-a-verification.yml",
+      ".github/workflows/step58-storefront-quality.yml",
+      "docs/14-multi-agent/tasks/EQCOFE-DEPS-ACTIONS-PNPM-002.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "dependency": "pnpm/action-setup",
+    "from": "v6.0.10",
+    "to": "v6.1.0",
+    "base_sha": "8bd896f39c8a0062258a46ab10410e3df8c51b94",
+    "step71": "NOT_STARTED",
+    "rebuilt_from_head": "1827c279210a44e20390acf3f395bbfaee82f0d7",
+    "provenance_repair": {
+      "authorized": true,
+      "mode": "HASH_ONLY_STEP56_A_B_C_D_E_F_G_H_STEP57",
+      "trigger": "Canonical CI #46385968120 and Phase A #46385968012",
+      "source": "mutable .github/workflows/ci.yml",
+      "no_design_semantic_changes": true,
+      "baseline_snapshots_immutable": true,
+      "provenance_paths": [
+        "docs/13-product-design/step56-admin-ux-contract.json",
+        "docs/13-product-design/step56-foundation/A/manifest.json",
+        "docs/13-product-design/step56-admin-shell-wireframes.json",
+        "docs/13-product-design/step56-catalog-media-wireframes.json",
+        "docs/13-product-design/step56-pricing-inventory-wireframes.json",
+        "docs/13-product-design/step56-commerce-operations-wireframes.json",
+        "docs/13-product-design/step56-customers-growth-wireframes.json",
+        "docs/13-product-design/step56-management-security-wireframes.json",
+        "docs/13-product-design/step56-wireframes/B/manifest.json",
+        "docs/13-product-design/step56-wireframes/C/manifest.json",
+        "docs/13-product-design/step56-wireframes/D/manifest.json",
+        "docs/13-product-design/step56-wireframes/E/manifest.json",
+        "docs/13-product-design/step56-wireframes/F/manifest.json",
+        "docs/13-product-design/step56-wireframes/G/manifest.json",
+        "docs/13-product-design/step56-final-audit.json",
+        "docs/13-product-design/step56-final-audit/manifest.json",
+        "docs/13-product-design/step57-high-fidelity-contract.json"
+      ],
+      "scope_history_pattern_repair": "Remove unsupported mid-pattern wildcard from forbidden; strict explicit 23-path write allowlist already forbids any SVG/frame modifications. No Scope Lock validator modifications."
+    }
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "mandatory": true,
+      "description": "Only four workflow action references update; all other workflow content and permissions are preserved.",
+      "verification": "diff_review"
+    },
+    {
+      "id": "AC-002",
+      "mandatory": true,
+      "description": "Canonical CI, PostgreSQL Phase A, Step57, Step58 where applicable, three CodeQL analyzer checks pass on exact HEAD.",
+      "verification": "github_provider_checks"
+    },
+    {
+      "id": "AC-003",
+      "mandatory": true,
+      "description": "Independent security assessment or separately accepted internal policy, artifact-bound owner Human Gate, Scope Lock, deterministic Review PASS.",
+      "verification": "governance_gates"
+    },
+    {
+      "id": "AC-004",
+      "mandatory": true,
+      "description": "Official protected merge workflow only with exact-SHA postmerge verification and terminal lock release.",
+      "verification": "protected_merge"
+    },
+    {
+      "id": "AC-005",
+      "mandatory": true,
+      "description": "Source SHA and generated manifest-only Step56/57 provenance repair; existing validators must pass, with no Design semantic or historical baseline changes",
+      "verification": "step56_step57_generator_checks"
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "required": [
+      "SECURITY",
+      "REVIEW",
+      "HUMAN",
+      "LOCK",
+      "VERIFICATION"
+    ],
+    "status": "PENDING",
+    "no_inherited_approvals": true
+  },
+  "process_improvement_links": [],
+  "incident_links": [],
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "EXACT_TASK_ONLY_MERGED_PR_446_NEW_PER_ARTIFACT_OWNER_GATES_REQUIRED"
+  }
+}

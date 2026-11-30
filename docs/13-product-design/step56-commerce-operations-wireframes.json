@@ -798,15 +798,15 @@
     },
     {
       "path": "docs/13-product-design/step56-admin-shell-wireframes.json",
-      "sha256": "f46d71d1380f1bad6a702ff1d0cc2152a847236a9bc39466624cd9f7ce272b0a"
+      "sha256": "570d0c69301215c35b3bb59252aca730c1e6c9ac99dd03e6cf0396df1e6c98de"
     },
     {
       "path": "docs/13-product-design/step56-admin-ux-contract.json",
-      "sha256": "11bc9b7fa732c073ca6a7ef942139093ee77010130025712ad466b76293e8f97"
+      "sha256": "6288fcaa4ec42785f03117ab6675cecc33cc3f6d6cc3f8ad2149e01183550d49"
     },
     {
       "path": "docs/13-product-design/step56-pricing-inventory-wireframes.json",
-      "sha256": "597416bddeec321e2bb9a6f00a860c1e2d86d5e1d579f800dcfd88b86bfc2a22"
+      "sha256": "66a749ea57b98caf6507302e28a82a2ebdf4bd258a2cbf8efbdba65996de1c81"
     },
     {
       "path": "src/modules/after-sales/after-sales.module.ts",

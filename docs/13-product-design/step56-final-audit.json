@@ -34,23 +34,23 @@
   "sources": [
     {
       "path": "docs/13-product-design/step56-admin-shell-wireframes.json",
-      "sha256": "f46d71d1380f1bad6a702ff1d0cc2152a847236a9bc39466624cd9f7ce272b0a"
+      "sha256": "570d0c69301215c35b3bb59252aca730c1e6c9ac99dd03e6cf0396df1e6c98de"
     },
     {
       "path": "docs/13-product-design/step56-admin-ux-contract.json",
-      "sha256": "11bc9b7fa732c073ca6a7ef942139093ee77010130025712ad466b76293e8f97"
+      "sha256": "6288fcaa4ec42785f03117ab6675cecc33cc3f6d6cc3f8ad2149e01183550d49"
     },
     {
       "path": "docs/13-product-design/step56-catalog-media-wireframes.json",
-      "sha256": "eaa6ff6886b738cd3185cce4602c837b333e494831653ee243d86faf85fc135b"
+      "sha256": "815b5e0a8948cd5aa057cb7550d071d21f4ee7dd3c3bd626d88b2125cb3e8816"
     },
     {
       "path": "docs/13-product-design/step56-commerce-operations-wireframes.json",
-      "sha256": "05897c12a4461d0367685bcc92b9d8f33885e94ac6655a65245fc71fe7d8b2e6"
+      "sha256": "a0372407b2a4e7e673155ec243322ed2b0ac975a3eff7b127066ea246910c69c"
     },
     {
       "path": "docs/13-product-design/step56-customers-growth-wireframes.json",
-      "sha256": "e20c959c972255e697543310774fe439b8bc0f9b4966dfb0a93f1fc22522ea45"
+      "sha256": "c510dce0c873a99e7dbb0f099ebfda592a6f9ca7c8c2c491d98b093fe4e8a68c"
     },
     {
       "path": "docs/13-product-design/step56-final-handoffs.json",
@@ -62,35 +62,35 @@
     },
     {
       "path": "docs/13-product-design/step56-management-security-wireframes.json",
-      "sha256": "1e119049b9830b5c8965187fc126d801283ad6b4857e632932dd14d44fa467fe"
+      "sha256": "3d926f3d4fb2532b981bcc95c7843e138c3cf33d25f9cbceb7cd03f04108b0c4"
     },
     {
       "path": "docs/13-product-design/step56-pricing-inventory-wireframes.json",
-      "sha256": "597416bddeec321e2bb9a6f00a860c1e2d86d5e1d579f800dcfd88b86bfc2a22"
+      "sha256": "66a749ea57b98caf6507302e28a82a2ebdf4bd258a2cbf8efbdba65996de1c81"
     },
     {
       "path": "docs/13-product-design/step56-wireframes/B/manifest.json",
-      "sha256": "95aed175906a29551fe92e5d4af6cb5377c514fe4c332893d63ea05cd4fc3ddb"
+      "sha256": "b623e75706534ea86800d2b8696d85800314d7d77c1390331bdef525398b0ce5"
     },
     {
       "path": "docs/13-product-design/step56-wireframes/C/manifest.json",
-      "sha256": "b71fa68339d6b88755efdf504c315b45df17ac89a69d9defa69030224e7aa1e3"
+      "sha256": "bbc797e00e2e935db417fbd29d47c4c034db09815ca197c00f5a34ed00b65578"
     },
     {
       "path": "docs/13-product-design/step56-wireframes/D/manifest.json",
-      "sha256": "4160d59e57945c3779ca786b07e202437023b06de9dac98e191b60dae825e422"
+      "sha256": "949eb69a385cb848aab3f591d7b93ca93a2b392b4e99337e84a754a6f8e7f105"
     },
     {
       "path": "docs/13-product-design/step56-wireframes/E/manifest.json",
-      "sha256": "9e9fdfc85105a81f08af530b5db2c71c29d495e93630ca0639ea1d62ae661647"
+      "sha256": "016b1640829950a993216c13495f84dee2309798004a668bdb3475dba98da348"
     },
     {
       "path": "docs/13-product-design/step56-wireframes/F/manifest.json",
-      "sha256": "8d8177e597572c681f500df3f50935f6ae08088b294e102e3173f5667f91f369"
+      "sha256": "f46babf6223b89b74f8b498b0dd77b87c71af9956aeb3fd39fe2a505a9a035bb"
     },
     {
       "path": "docs/13-product-design/step56-wireframes/G/manifest.json",
-      "sha256": "d0790be33ac3d268b0e9f8ea68b8d2d95e05858450565b2874a9783c723a7933"
+      "sha256": "0f6629d389518ce1504926525d4d113f2a5801e0f98d8774637d19569728cee2"
     },
     {
       "path": "scripts/step56-final-audit.mjs",
@@ -268,7 +268,7 @@
     {
       "gate": "B",
       "path": "docs/13-product-design/step56-wireframes/B/manifest.json",
-      "sha256": "95aed175906a29551fe92e5d4af6cb5377c514fe4c332893d63ea05cd4fc3ddb",
+      "sha256": "b623e75706534ea86800d2b8696d85800314d7d77c1390331bdef525398b0ce5",
       "surfaces": 7,
       "frames": 74,
       "artifacts": 91,
@@ -302,7 +302,7 @@
     {
       "gate": "C",
       "path": "docs/13-product-design/step56-wireframes/C/manifest.json",
-      "sha256": "b71fa68339d6b88755efdf504c315b45df17ac89a69d9defa69030224e7aa1e3",
+      "sha256": "bbc797e00e2e935db417fbd29d47c4c034db09815ca197c00f5a34ed00b65578",
       "surfaces": 8,
       "frames": 114,
       "artifacts": 133,
@@ -335,7 +335,7 @@
     {
       "gate": "D",
       "path": "docs/13-product-design/step56-wireframes/D/manifest.json",
-      "sha256": "4160d59e57945c3779ca786b07e202437023b06de9dac98e191b60dae825e422",
+      "sha256": "949eb69a385cb848aab3f591d7b93ca93a2b392b4e99337e84a754a6f8e7f105",
       "surfaces": 21,
       "frames": 624,
       "artifacts": 669,
@@ -368,7 +368,7 @@
     {
       "gate": "E",
       "path": "docs/13-product-design/step56-wireframes/E/manifest.json",
-      "sha256": "9e9fdfc85105a81f08af530b5db2c71c29d495e93630ca0639ea1d62ae661647",
+      "sha256": "016b1640829950a993216c13495f84dee2309798004a668bdb3475dba98da348",
       "surfaces": 11,
       "frames": 370,
       "artifacts": 395,
@@ -402,7 +402,7 @@
     {
       "gate": "F",
       "path": "docs/13-product-design/step56-wireframes/F/manifest.json",
-      "sha256": "8d8177e597572c681f500df3f50935f6ae08088b294e102e3173f5667f91f369",
+      "sha256": "f46babf6223b89b74f8b498b0dd77b87c71af9956aeb3fd39fe2a505a9a035bb",
       "surfaces": 16,
       "frames": 488,
       "artifacts": 523,
@@ -430,7 +430,7 @@
     {
       "gate": "G",
       "path": "docs/13-product-design/step56-wireframes/G/manifest.json",
-      "sha256": "d0790be33ac3d268b0e9f8ea68b8d2d95e05858450565b2874a9783c723a7933",
+      "sha256": "0f6629d389518ce1504926525d4d113f2a5801e0f98d8774637d19569728cee2",
       "surfaces": 34,
       "frames": 1004,
       "artifacts": 1075,
