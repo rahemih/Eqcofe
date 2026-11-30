@@ -128,3 +128,47 @@ test('Step70-H2 allowlist cannot replace owner gates, source evidence or provide
     }
   }
 });
+
+test('MAINTENANCE EXACT-ID security allowlist preserves non-independent label and denies all unrelated tasks', () => {
+  const authorized=[
+    'EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001',
+    'EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001',
+    'EQCOFE-DEPS-ACTIONS-PNPM-002',
+    'EQCOFE-DEPS-NESTJS-MINOR-PATCH-002',
+    'EQCOFE-DEPS-RUNTIME-PATCH-002'
+  ];
+  for(const taskId of authorized){
+    const x=result(f=>{f.contract.task_id=taskId;f.current.INTERNAL_SECURITY.task_id=taskId;f.current.OWNER_RISK.task_id=taskId});
+    assert.equal(x.status,'INTERNAL_EVIDENCE_VERIFIED',taskId);
+    assert.equal(x.human_reviewer_independent,false);
+    assert.equal(Object.hasOwn(x,'security_pass'),false);
+    assert.equal(Object.hasOwn(x,'merge_eligible'),false);
+  }
+  const forbidden=['*','EQCOFE-STEP71-START-001','EQCOFE-MAINT-ANY-OTHER-001','EQCOFE-DEPS-DEV-MINOR-PATCH-002','EQCOFE-DEPS-RUNTIME-PATCH-003','EQCOFE-STEP70-J-CLOSURE-001'];
+  for(const taskId of forbidden){
+    const x=result(f=>{f.contract.task_id=taskId;f.current.INTERNAL_SECURITY.task_id=taskId;f.current.OWNER_RISK.task_id=taskId});
+    assert.ok(x.blockers.includes('INTERNAL_TASK_NOT_ALLOWLISTED'),taskId);
+  }
+});
+test('MAINTENANCE exact HIGH tasks fail closed on absent opt-in, risk downgrade, stale owner decision, invalid gate order, or failed provider security checks',()=>{
+  const authorized=['EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001','EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001','EQCOFE-DEPS-ACTIONS-PNPM-002','EQCOFE-DEPS-NESTJS-MINOR-PATCH-002','EQCOFE-DEPS-RUNTIME-PATCH-002'];
+  for(const taskId of authorized){
+    const set=f=>{f.contract.task_id=taskId;f.current.INTERNAL_SECURITY.task_id=taskId;f.current.OWNER_RISK.task_id=taskId};
+    for(const change of [
+      f=>{delete f.contract.owner_internal_security_assurance;},
+      f=>{f.contract.risk='MEDIUM';},
+      f=>{f.contract.risk_floor='LOW';},
+      f=>{f.contract.human_gate_required=false;},
+      f=>{f.current.OWNER_RISK.artifact_hash='0'.repeat(64);},
+      f=>{f.current.INTERNAL_SECURITY.unresolved_high=1;},
+      f=>{f.current.INTERNAL_SECURITY.negative_security_tests_passed=false;},
+      f=>{f.current.OWNER_RISK.comment_id=f.current.INTERNAL_SECURITY.comment_id;},
+      f=>{f.current.HUMAN={comment_id:f.current.OWNER_RISK.comment_id};},
+      f=>{f.check_runs[0].conclusion='failure';},
+      f=>{f.check_runs[3].app.id=123;},
+    ]){
+      const x=result(f=>{set(f);change(f)});
+      assert.equal(x.status,'BLOCKED',taskId);
+    }
+  }
+});

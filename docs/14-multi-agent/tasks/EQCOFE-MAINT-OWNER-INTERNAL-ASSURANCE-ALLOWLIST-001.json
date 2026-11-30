@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001",
+  "title": "Post-Step70 HIGH governance: exact owner-led security for maintenance PRs #440/#441/#442/#444",
+  "description": "New bounded lower-independence internal assurance allowlist for exactly four separate HIGH post-Step70 maintenance tasks plus this own HIGH governance candidate, with new source assessment and explicit independent-in-time PROJECT OWNER risk and later Human Gate for each immutable artifact. Does NOT bypass any security/CI/branch protection or authorize Step71, wildcard tasks, production merge, or automatic owner decisions.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "GOVERNANCE_ENGINEERING",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "5f91657114f094a43725df621818bd91ee6c4270"
+  },
+  "scope": {
+    "read": [
+      "scripts/multi-agent/**",
+      "test/multi-agent/**",
+      "docs/14-multi-agent/**",
+      ".github/workflows/**"
+    ],
+    "write": [
+      "docs/14-multi-agent/GOVERNANCE.md",
+      "docs/14-multi-agent/MAINT-OWNER-INTERNAL-ASSURANCE-AMENDMENT.md",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md",
+      "docs/14-multi-agent/tasks/EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001.json",
+      "scripts/multi-agent/owner-internal-security-assurance.mjs",
+      "test/multi-agent/owner-internal-security-assurance.test.mjs"
+    ],
+    "forbidden": [
+      ".github/**",
+      "src/**",
+      "apps/**",
+      "database/**",
+      "contracts/**",
+      "scripts/multi-agent/merge-policy-controller.mjs",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**",
+      "graphify-out/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001-01"
+  ],
+  "human_gate_required": true,
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "token_budget": {
+    "expected_max": 16000,
+    "soft_alert": 30000,
+    "hard_cap": 62000
+  },
+  "task_risk_rules": [
+    {
+      "id": "MAINT_OWNER_ASSURANCE_EXACT_TASKS_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "docs/14-multi-agent/GOVERNANCE.md",
+        "docs/14-multi-agent/MAINT-OWNER-INTERNAL-ASSURANCE-AMENDMENT.md",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md",
+        "docs/14-multi-agent/tasks/EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001.json",
+        "scripts/multi-agent/owner-internal-security-assurance.mjs",
+        "test/multi-agent/owner-internal-security-assurance.test.mjs"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70 A–J terminal closure and protected canonical base",
+      "required_state": "CLOSED",
+      "observed_state": "CLOSED",
+      "blocking": false
+    },
+    {
+      "item": "Fresh bounded source assessment and explicit independent-in-time owner risk and distinct Human Gate for this HIGH governance amendment",
+      "required_state": "SEPARATE_OWNER_RISK_THEN_HUMAN",
+      "observed_state": "NOT_GRANTED",
+      "blocking": true
+    },
+    {
+      "item": "Exact-head CI, Phase A/PostgreSQL, Step57, CodeQL3, deterministic Review, lock and official protected merge",
+      "required_state": "ALL_PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "evidence": {
+    "proposal_issue": "https://github.com/rahemih/Eqcofe/issues/445",
+    "historical_framework": "https://github.com/rahemih/Eqcofe/issues/399",
+    "approved_precedents": [
+      428,
+      436
+    ],
+    "source_main_sha": "5f91657114f094a43725df621818bd91ee6c4270",
+    "exact_opt_in_ids": [
+      "EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001",
+      "EQCOFE-STEP70-CI-MERGE-DISPATCH-STRING-001",
+      "EQCOFE-DEPS-ACTIONS-PNPM-002",
+      "EQCOFE-DEPS-NESTJS-MINOR-PATCH-002",
+      "EQCOFE-DEPS-RUNTIME-PATCH-002"
+    ],
+    "deferred_medium_pr": 443,
+    "all_downstream_opt_ins_required": true,
+    "forbidden_wildcards": true,
+    "security_reviewer_independent": false,
+    "owner_decision": "NOT_GRANTED_FOR_THIS_ARTIFACT",
+    "step70": "CLOSED",
+    "step71": "NOT_STARTED",
+    "condition": "NO_SELF_ATTESTED_HUMAN_OR_INDEPENDENT_SECURITY_PASS"
+  },
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "PROPOSED_UNAPPROVED_ISSUE_445; EXACT_FIVE_TASK_IDS; EACH_REQUIRES_SEPARATE_ASSESSMENT_OWNER_RISK_LATER_HUMAN_AND_FULL_PROVIDER_GATES"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Allow only five exact HIGH Task IDs; deny arbitrary maintenance, wildcard, MEDIUM PR443, Step71 and any future task.",
+      "verification": "negative allowlist tests",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Preserve HIGH risk floor, no security self-approval, bounded INTERNAL_SECURITY, explicit later owner-risk and distinct Human order, exact head+artifact and CodeQL provider checks.",
+      "verification": "negative fail-closed security tests",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "Exactly six paths changed; no controller/workflows/branch protection, product source/API/database, package/lockfile or lower risk mutation.",
+      "verification": "commit-history and Task Contract scope",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "Exact-head canonical CI, Phase A/Postgres, Step57, Step58 when applicable, CodeQL aggregate and 3 analyzers, refreshed deterministic review and active scoped lock.",
+      "verification": "provider exact-head checks + governance",
+      "mandatory": true
+    },
+    {
+      "id": "AC-005",
+      "description": "Explicit new project-owner reduced-independence risk after source assessment and then later separate Human Gate; official protected workflow_dispatch only; exact-merge-SHA postmerge+CodeQL and lock release.",
+      "verification": "owner independent-in-time approvals and protected official execution",
+      "mandatory": true
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "independent_security_reviewer": false,
+    "required": [
+      "INTERNAL_SECURITY:ASSESSED",
+      "OWNER_RISK:ACCEPTED",
+      "HUMAN:APPROVED",
+      "LOCK:ACTIVE",
+      "REVIEW:PASS",
+      "POSTMERGE:PASS"
+    ],
+    "status": "NOT_GRANTED",
+    "no_inherited_approvals": true
+  }
+}
