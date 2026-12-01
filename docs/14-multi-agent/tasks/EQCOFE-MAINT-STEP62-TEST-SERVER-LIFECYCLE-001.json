@@ -2,7 +2,7 @@
   "schema_version": "2.2",
   "task_id": "EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001",
   "title": "Post-Step70 HIGH maintenance — Step62-H isolated test server lifecycle and port regression",
-  "description": "Fix reproducible #448/#447 test harness port collision safely, without changing production storefront semantics or waiving any CI, Phase A, Step57/58, security, branch protection, Scope Lock, or protected-merge gates. Step70 stays closed; no Step71.",
+  "description": "Address observed intermittent #448/#447 Step62-H EADDRINUSE test-harness port collision safely; the exact orphan-PID cause remains a hypothesis. Preserve production semantics and every CI, PostgreSQL Phase A, Step57/58, security, branch protection, Scope Lock, and protected-merge gate. Step70 stays closed; no Step71.",
   "risk": "HIGH",
   "risk_floor": "HIGH",
   "owner": "BACKEND",
