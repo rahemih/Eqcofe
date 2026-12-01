@@ -14869,7 +14869,7 @@
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "5ed38dc51bbf6feeed07317788577beb338d55adae59ff94ea3fdf3673b081a8"
+      "sha256": "ae744699241fdae623eddd2bf0d90099c37d77819c33425a9e25a4dd1a8c659f"
     },
     {
       "path": "contracts/http/openapi-step51-a13.yaml",
