@@ -145,5 +145,11 @@
     "no_approval_inheritance": true
   },
   "process_improvement_links": [],
-  "incident_links": []
+  "incident_links": [],
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "EXACT_TASK_ONLY_MERGED_PR_446_NEW_PER_ARTIFACT_OWNER_GATES_REQUIRED"
+  }
 }
