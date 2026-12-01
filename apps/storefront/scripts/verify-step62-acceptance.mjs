@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
+import { temporaryLoopbackPort, spawnIsolated, stopIsolated } from "./test-server-process.mjs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const appPort = 41762;
+const appPort = await temporaryLoopbackPort();
 const origin = `http://127.0.0.1:${appPort}`;
 const categoryId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const otherCategoryId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
@@ -160,7 +160,7 @@ const api = createServer(async (request, response) => {
 
 await new Promise((done) => api.listen(0, "127.0.0.1", done));
 const apiOrigin = `http://127.0.0.1:${api.address().port}`;
-const server = spawn("pnpm", ["exec", "react-router-serve", "./build/server/index.js"], {
+const server = spawnIsolated("pnpm", ["exec", "react-router-serve", "./build/server/index.js"], {
   cwd: root,
   env: {
     ...process.env,
@@ -398,8 +398,11 @@ try {
     finalClosureDeferredTo62I: true,
   }));
 } finally {
-  server.kill("SIGTERM");
-  await new Promise((done) => api.close(done));
+  try {
+    await stopIsolated(server, appPort);
+  } finally {
+    await new Promise((done) => api.close(done));
+  }
 }
 
 async function waitForServer() {

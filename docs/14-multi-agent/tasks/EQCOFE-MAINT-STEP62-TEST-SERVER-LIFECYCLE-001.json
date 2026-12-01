@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001",
+  "title": "Post-Step70 HIGH maintenance — Step62-H isolated test server lifecycle and port regression",
+  "description": "Fix reproducible #448/#447 test harness port collision safely, without changing production storefront semantics or waiving any CI, Phase A, Step57/58, security, branch protection, Scope Lock, or protected-merge gates. Step70 stays closed; no Step71.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "BACKEND",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "1192d57fe0361910784843a0a75ee7cd0eccb187"
+  },
+  "scope": {
+    "read": [
+      "apps/storefront/scripts/**",
+      "test/multi-agent/**",
+      "docs/14-multi-agent/**",
+      ".github/workflows/**"
+    ],
+    "write": [
+      "apps/storefront/scripts/verify-step62-acceptance.mjs",
+      "apps/storefront/scripts/test-server-process.mjs",
+      "test/multi-agent/step62-server-process.test.mjs",
+      "docs/14-multi-agent/tasks/EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "src/**",
+      "apps/admin/**",
+      "apps/storefront/app/**",
+      "database/**",
+      "contracts/**",
+      "scripts/**",
+      "pnpm-lock.yaml",
+      "package.json",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001-01"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 16000,
+    "soft_alert": 24000,
+    "hard_cap": 40000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "STEP62_TEST_SERVER_LIFECYCLE_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "apps/storefront/scripts/verify-step62-acceptance.mjs",
+        "apps/storefront/scripts/test-server-process.mjs",
+        "test/multi-agent/step62-server-process.test.mjs",
+        "docs/14-multi-agent/tasks/EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "PR441 terminal closure",
+      "required_state": "COMPLETE",
+      "observed_state": "COMPLETE",
+      "blocking": false
+    },
+    {
+      "item": "New exact-HEAD HIGH security and owner gates",
+      "required_state": "COMPLETE_BEFORE_MERGE",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "evidence": {
+    "incident_issue": "https://github.com/rahemih/Eqcofe/issues/447",
+    "preventive_issue": "https://github.com/rahemih/Eqcofe/issues/448",
+    "source_run": "https://github.com/rahemih/Eqcofe/actions/runs/46613083965",
+    "base_sha": "1192d57fe0361910784843a0a75ee7cd0eccb187",
+    "step71": "NOT_STARTED",
+    "no_product_semantics_change": true
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "mandatory": true,
+      "description": "Dynamic loopback port and isolated server process cleanup with two consecutive lifecycle test runs.",
+      "verification": "unit_repeat"
+    },
+    {
+      "id": "AC-002",
+      "mandatory": true,
+      "description": "Unrelated listener remains alive during server teardown.",
+      "verification": "negative_test"
+    },
+    {
+      "id": "AC-003",
+      "mandatory": true,
+      "description": "Original Step62-H SSR/browser/axe/API tests and Phase A remain enabled.",
+      "verification": "diff_review"
+    },
+    {
+      "id": "AC-004",
+      "mandatory": true,
+      "description": "CI, PostgreSQL, Step57, Step58 and CodeQL3 green on exact HEAD.",
+      "verification": "github_provider_checks"
+    },
+    {
+      "id": "AC-005",
+      "mandatory": true,
+      "description": "HIGH risk requires new exact-artifact security assessment and separate Human Gate, Scope Lock, deterministic Review, protected merge, exact-SHA postmerge and terminal lock release.",
+      "verification": "governance_gates"
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "required": [
+      "SECURITY",
+      "REVIEW",
+      "HUMAN",
+      "LOCK",
+      "VERIFICATION"
+    ],
+    "status": "PENDING",
+    "no_inherited_approvals": true
+  },
+  "process_improvement_links": [],
+  "incident_links": [
+    "https://github.com/rahemih/Eqcofe/issues/448"
+  ]
+}
