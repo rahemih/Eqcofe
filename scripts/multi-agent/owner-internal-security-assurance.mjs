@@ -25,6 +25,8 @@ const ALLOWED_TASKS = new Set([
   'EQCOFE-DEPS-ACTIONS-PNPM-002',
   'EQCOFE-DEPS-NESTJS-MINOR-PATCH-002',
   'EQCOFE-DEPS-RUNTIME-PATCH-002',
+  'EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001',
+  'EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001',
 ]);
 const ANALYSES = ['Analyze (actions)', 'Analyze (python)', 'Analyze (javascript-typescript)'];
 function passCheck(runs, name, appId, head) {
