@@ -1,0 +1,174 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001",
+  "title": "Post-Step70 HIGH governance — allow Step62-H internal security assurance for one exact test task",
+  "description": "Independent governance candidate: add exactly the Step62-H HIGH test-lifecycle task and this separate HIGH governance task to the existing owner-led internal security assessment allowlist. No program-wide waiver, owner risk or Human Gate transferred; keep every Merge Policy and provider check; Step70 closed, Step71 not started.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "GOVERNANCE_ENGINEERING",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "1192d57fe0361910784843a0a75ee7cd0eccb187"
+  },
+  "scope": {
+    "read": [
+      "scripts/multi-agent/**",
+      "test/multi-agent/**",
+      "docs/14-multi-agent/**",
+      ".github/workflows/**"
+    ],
+    "write": [
+      "docs/14-multi-agent/GOVERNANCE.md",
+      "docs/14-multi-agent/MAINT-STEP62-INTERNAL-ASSURANCE-AMENDMENT.md",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md",
+      "docs/14-multi-agent/tasks/EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001.json",
+      "scripts/multi-agent/owner-internal-security-assurance.mjs",
+      "test/multi-agent/owner-internal-security-assurance.test.mjs"
+    ],
+    "forbidden": [
+      ".github/**",
+      "src/**",
+      "apps/**",
+      "database/**",
+      "contracts/**",
+      "scripts/multi-agent/merge-policy-controller.mjs",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**",
+      "graphify-out/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001-01"
+  ],
+  "human_gate_required": true,
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "token_budget": {
+    "expected_max": 16000,
+    "soft_alert": 30000,
+    "hard_cap": 62000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "STEP62_EXACT_HIGH_GOVERNANCE_ALLOWLIST",
+      "risk": "HIGH",
+      "paths": [
+        "docs/14-multi-agent/GOVERNANCE.md",
+        "docs/14-multi-agent/MAINT-STEP62-INTERNAL-ASSURANCE-AMENDMENT.md",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md",
+        "docs/14-multi-agent/tasks/EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001.json",
+        "scripts/multi-agent/owner-internal-security-assurance.mjs",
+        "test/multi-agent/owner-internal-security-assurance.test.mjs"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70 terminal CLOSED; protected main SHA anchored",
+      "required_state": "CLOSED",
+      "observed_state": "CLOSED",
+      "blocking": false
+    },
+    {
+      "item": "Old #449 Lock RELEASED after owning Task ABORTED; no merge or approval inherited",
+      "required_state": "LOCK_RELEASED_ABORTED",
+      "observed_state": "LOCK_RELEASED_ABORTED",
+      "blocking": false
+    },
+    {
+      "item": "Bounded actual security assessment, explicit later owner risk and distinct later Human Gate for governance candidate",
+      "required_state": "SEPARATE_OWNER_RISK_THEN_HUMAN",
+      "observed_state": "NOT_GRANTED",
+      "blocking": true
+    },
+    {
+      "item": "Provider CI/Phase A/Step57/Step58/CodeQL3, strict lock, deterministic Review, protected merge and postmerge",
+      "required_state": "ALL_PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "evidence": {
+    "proposal_source": "USER_EXPLICIT_PREPARATION_PERMISSION_ONLY",
+    "old_pr": 449,
+    "old_source_sha": "c526e622fe6243c0a361011dd633b649ea09fede",
+    "old_lock_release": "https://github.com/rahemih/Eqcofe/pull/449#issuecomment-7433121428",
+    "incident_issue": "https://github.com/rahemih/Eqcofe/issues/448",
+    "governance_framework": "https://github.com/rahemih/Eqcofe/issues/399",
+    "approved_precedents": [
+      428,
+      436,
+      446
+    ],
+    "exact_opt_in_ids": [
+      "EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001",
+      "EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001"
+    ],
+    "all_downstream_opt_ins_required": true,
+    "forbidden_wildcards": true,
+    "security_reviewer_independent": false,
+    "owner_risk": "NOT_GRANTED",
+    "human_gate": "NOT_GRANTED",
+    "step70": "CLOSED",
+    "step71": "NOT_STARTED"
+  },
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "EXACT_TWO_HIGH_TASKS_PENDING_SEPARATE_OWNER_RISK_AND_LATER_HUMAN_AFTER_SOURCE_ASSESSMENT"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "mandatory": true,
+      "description": "Add exactly two HIGH task IDs (self and Step62-H) and reject arbitrary task IDs, wildcards, MEDIUM and Step71.",
+      "verification": "positive_and_negative_exact_allowlist_tests"
+    },
+    {
+      "id": "AC-002",
+      "mandatory": true,
+      "description": "Preserve HIGH risk floor, bounded internal/non-independent label, explicit owner risk, later distinct Human, exact HEAD/Artifact and CodeQL4 provider fail-closed.",
+      "verification": "negative_gate_and_provider_tests"
+    },
+    {
+      "id": "AC-003",
+      "mandatory": true,
+      "description": "Exactly six Task Contract write paths; no changes to application, Merge Policy controller, workflows, security rulesets, dependencies, migrations, frozen contract baseline or Step71.",
+      "verification": "per_commit_scope_history"
+    },
+    {
+      "id": "AC-004",
+      "mandatory": true,
+      "description": "Existing Step62-H scoped LOCK was released with terminal ABORTED only after PR #449 closed unmerged; new exclusive governance LOCK required, no overlap.",
+      "verification": "old_lock_comment_and_no_overlapping_lock"
+    },
+    {
+      "id": "AC-005",
+      "mandatory": true,
+      "description": "Success of exact-head Canonical CI, Phase A/Postgres, Step57, Step58, CodeQL aggregate/3; deterministic Review, separate owner gates, protected dispatch, exact postmerge and terminal lock release.",
+      "verification": "provider_checks_and_owner_governance"
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "independent_security_reviewer": false,
+    "required": [
+      "INTERNAL_SECURITY:ASSESSED",
+      "OWNER_RISK:ACCEPTED",
+      "HUMAN:APPROVED",
+      "LOCK:ACTIVE",
+      "REVIEW:PASS",
+      "POSTMERGE:PASS"
+    ],
+    "status": "NOT_GRANTED",
+    "no_inherited_approvals": true
+  }
+}

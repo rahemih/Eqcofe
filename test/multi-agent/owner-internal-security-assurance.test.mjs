@@ -172,3 +172,44 @@ test('MAINTENANCE exact HIGH tasks fail closed on absent opt-in, risk downgrade,
     }
   }
 });
+test('Step62 HIGH exact-task governance permits only new explicit IDs, never self-approves risk or merger',()=> {
+  const exact=['EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001','EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001'];
+  const setTask=(f,id)=>{f.contract.task_id=id;f.current.INTERNAL_SECURITY.task_id=id;f.current.OWNER_RISK.task_id=id;};
+  for(const id of exact){
+    const v=result(f=>setTask(f,id));
+    assert.equal(v.status,'INTERNAL_EVIDENCE_VERIFIED',id);
+    assert.equal(v.human_reviewer_independent,false);
+    assert.equal(Object.hasOwn(v,'security_pass'),false);
+    assert.equal(Object.hasOwn(v,'merge_eligible'),false);
+  }
+  for(const id of ['*','EQCOFE-STEP71-START-001','EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-002','EQCOFE-MAINT-GENERAL-ALLOWLIST-001','EQCOFE-DEPS-DEV-MINOR-PATCH-002']){
+    const v=result(f=>setTask(f,id));
+    assert.equal(v.status,'BLOCKED',id);
+    assert.ok(v.blockers.includes('INTERNAL_TASK_NOT_ALLOWLISTED'),id);
+  }
+});
+
+test('Step62 exact HIGH governance fails closed without separate ordered owner gates or valid CodeQL',()=> {
+  const exact=['EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001','EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001'];
+  const setTask=(f,id)=>{f.contract.task_id=id;f.current.INTERNAL_SECURITY.task_id=id;f.current.OWNER_RISK.task_id=id;};
+  for(const id of exact){
+    for(const bad of [
+      f=>{delete f.contract.owner_internal_security_assurance;},
+      f=>{f.contract.risk='MEDIUM';},
+      f=>{f.contract.risk_floor='LOW';},
+      f=>{f.contract.human_gate_required=false;},
+      f=>{f.current.INTERNAL_SECURITY.unresolved_high=1;},
+      f=>{f.current.INTERNAL_SECURITY.negative_security_tests_passed=false;},
+      f=>{f.current.OWNER_RISK.artifact_hash='0'.repeat(64);},
+      f=>{delete f.current.OWNER_RISK;},
+      f=>{f.current.OWNER_RISK.comment_id=f.current.INTERNAL_SECURITY.comment_id;},
+      f=>{f.current.HUMAN={comment_id:f.current.OWNER_RISK.comment_id};},
+      f=>{f.check_runs[0].conclusion='failure';},
+      f=>{f.check_runs[3].app.id=999;},
+    ]){
+      const v=result(f=>{setTask(f,id);bad(f);});
+      assert.equal(v.status,'BLOCKED',id);
+      assert.ok(v.blockers.length>0,id);
+    }
+  }
+});
