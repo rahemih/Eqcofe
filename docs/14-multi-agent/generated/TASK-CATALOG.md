@@ -9,6 +9,7 @@
 | EQCOFE-DEPS-DEV-MINOR-PATCH-001 | Governed development dependency refresh replacing Dependabot PR #165 | MEDIUM | NOT_REQUIRED | `a51f2ebe088febb866d36de6e5fc38f001786026` | 15000/25000/50000 |
 | EQCOFE-DEPS-NESTJS-MINOR-PATCH-001 | Governed NestJS minor/patch dependency refresh replacing Dependabot PR #145 | HIGH | REQUIRED | `369ae0c4e1360034040a0891384baa87cd123cbb` | 20000/32000/64000 |
 | EQCOFE-DEPS-RUNTIME-PATCH-001 | Governed runtime patch dependency refresh replacing Dependabot PR #174 | HIGH | REQUIRED | `fe42b0122854fa08e34380928bed546271a8ac6e` | 18000/30000/60000 |
+| EQCOFE-DEPS-RUNTIME-PATCH-002 | Post-Step70 HIGH maintenance — six runtime patch dependencies | HIGH | REQUIRED | `1192d57fe0361910784843a0a75ee7cd0eccb187` | 18000/30000/60000 |
 | EQCOFE-FRONTEND-CONSTITUTION-DRAFT-001 | Refresh Frontend Constitution Draft after Step 58 canonical foundation | MEDIUM | NOT_REQUIRED | `d6ccf594acc3997c31d8c8ec4afd817249650a95` | 18000/28000/56000 |
 | EQCOFE-GRAPH-LAYER-RETIREMENT-001 | Retire Graph/Graphify from active EQCOFE project workflow | MEDIUM | NOT_REQUIRED | `901542c71138406226474381909649067f8869e8` | 22000/36000/72000 |
 | EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance: exact owner-led security for maintenance PRs #440/#441/#442/#444 | HIGH | REQUIRED | `5f91657114f094a43725df621818bd91ee6c4270` | 16000/30000/62000 |
