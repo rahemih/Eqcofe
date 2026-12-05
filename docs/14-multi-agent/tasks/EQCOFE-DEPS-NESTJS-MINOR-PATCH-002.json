@@ -1,0 +1,185 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-DEPS-NESTJS-MINOR-PATCH-002",
+  "title": "Post-Step70 HIGH maintenance — NestJS 11.2.12 and Swagger 11.4.8 (five updates)",
+  "description": "Current-main HIGH governed successor to #450 and Dependabot #454. Update NestJS common/core/platform-fastify/testing to ^11.2.12 plus @nestjs/swagger to 11.4.8, using matching upstream pnpm lockfile. Source, API, DB, workflows and security controls unchanged. Step70 remains closed, no Step71. All new exact-head tests and independent owner gates required.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "BACKEND",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "fb36db23451b372d0d2b9d364f7da55c37c0a25f"
+  },
+  "scope": {
+    "read": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "docs/14-multi-agent/**",
+      "src/**",
+      "apps/api/**"
+    ],
+    "write": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "docs/14-multi-agent/tasks/EQCOFE-DEPS-NESTJS-MINOR-PATCH-002.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "scripts/**",
+      "test/**",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**",
+      "pnpm-workspace.yaml"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-DEPS-NESTJS-MINOR-PATCH-002-02"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 20000,
+    "soft_alert": 32000,
+    "hard_cap": 64000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "NESTJS_RUNTIME_DEPENDENCY_UPGRADE_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "docs/14-multi-agent/tasks/EQCOFE-DEPS-NESTJS-MINOR-PATCH-002.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70 terminal CLOSED; protected #457 merge; #459 test-harness merge and lock release",
+      "required_state": "COMPLETE",
+      "observed_state": "COMPLETE",
+      "blocking": false
+    },
+    {
+      "item": "No overlapping generated Task Catalog scoped lock from old #459 or other PR",
+      "required_state": "NO_CONFLICT",
+      "observed_state": "NO_CONFLICT",
+      "blocking": false
+    },
+    {
+      "item": "Fresh current-head Canonical CI, PostgreSQL Phase A, Step57/58 applicability and CodeQL all 3 analyzers",
+      "required_state": "PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    },
+    {
+      "item": "New exact Artifact bounded non-independent security review, separate Project Owner risk acceptance and later Human Gate",
+      "required_state": "EXACT_ARTIFACT_GATES",
+      "observed_state": "NOT_GRANTED",
+      "blocking": true
+    },
+    {
+      "item": "Protected Merge Policy, active exact scope lock, postmerge verify and terminal release",
+      "required_state": "PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "evidence": {
+    "supersedes_dependabot_pr": 290,
+    "original_head": "9199f237672f1a3f58458ca0d5a762bff1f35f24",
+    "base_sha": "fb36db23451b372d0d2b9d364f7da55c37c0a25f",
+    "source_lock_blob": "8f508cfe01b4a5f2070430f16670309596c85dc1",
+    "packages": [
+      "@nestjs/common",
+      "@nestjs/core",
+      "@nestjs/platform-fastify",
+      "@nestjs/testing",
+      "@nestjs/swagger"
+    ],
+    "updated_range": "NestJS ^11.2.12; Swagger 11.4.8",
+    "step71": "NOT_STARTED",
+    "rebuilt_from_stale_pr": 450,
+    "rebuilt_from_head": "9ad537972fd1f74570130b36da003cb3f3273eaa",
+    "upstream_dependabot_pr": 454,
+    "upstream_bot_head": "9199f237672f1a3f58458ca0d5a762bff1f35f24",
+    "source_baseline_verified_unchanged": true,
+    "no_inherited_approvals": true,
+    "rebased_from_head": "fb1421d66d84b328b2f42dfe4aa53be352e97668",
+    "rebased_after_pr459_merge": "fb36db23451b372d0d2b9d364f7da55c37c0a25f",
+    "pr450_closed_unmerged": "https://github.com/rahemih/Eqcofe/pull/450#issuecomment-7437283168",
+    "original_dependabot_payload_sha": {
+      "package_json": "1a04e9f6818e27bfbea390f954900eb0e6569099",
+      "pnpm_lock_yaml": "8f508cfe01b4a5f2070430f16670309596c85dc1"
+    }
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Only five NestJS and Swagger version changes with matching Dependabot lock graph, on current protected main, are applied within four-path contract scope.",
+      "verification": "dependency_diff_review",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Frozen install and lockfile supply-chain checks pass on the exact artifact.",
+      "verification": "frozen_install_and_lock_policy",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "Canonical CI and Phase A pass on the exact replacement head, including backend build, API/contracts and regression tests.",
+      "verification": "exact_head_ci",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "Compatibility-sensitive NestJS/Fastify behavior is regression-tested without modifying runtime source to make the dependency bump pass.",
+      "verification": "framework_regression_review",
+      "mandatory": true
+    },
+    {
+      "id": "AC-005",
+      "description": "No product source, workflow, API contract, database, migration, deployment, Roadmap, current-state or product-design mutation enters this task.",
+      "verification": "deterministic_scope_check",
+      "mandatory": true
+    },
+    {
+      "id": "AC-006",
+      "description": "HIGH-risk dependency transport requires exact-artifact REVIEW, SECURITY, HUMAN and LOCK evidence plus required status checks before protected merge. This task itself does not authorize merge.",
+      "verification": "high_risk_dependency_transport",
+      "mandatory": true
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "required": [
+      "SECURITY",
+      "REVIEW",
+      "HUMAN",
+      "LOCK",
+      "VERIFICATION"
+    ],
+    "status": "PENDING",
+    "no_approval_inheritance": true
+  },
+  "process_improvement_links": [],
+  "incident_links": [],
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "EXACT_TASK_ONLY_MERGED_PR_446_NEW_PER_ARTIFACT_OWNER_GATES_REQUIRED"
+  }
+}
