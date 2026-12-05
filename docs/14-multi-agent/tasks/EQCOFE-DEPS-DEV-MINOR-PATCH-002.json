@@ -2,7 +2,7 @@
   "schema_version": "2.2",
   "task_id": "EQCOFE-DEPS-DEV-MINOR-PATCH-002",
   "title": "Post-Step70 MEDIUM maintenance — six development tool dependency updates",
-  "description": "Current-main successor to Dependabot PR #393, limited to six development-only dependency versions and synchronized pnpm lockfile in root/Admin/Storefront manifests. Preserve SSR/React Router version compatibility, CI and prototype/browsers, no production runtime source, Step70 reopened, or Step71 implementation. Protected merge only after exact-head checks and reviewer/lock gates.",
+  "description": "Five compatible development-tool upgrades (from the refreshed Dependabot #456 source), with @react-router/dev 8.5.3 deliberately deferred because React Router runtime stays at 8.4.0 and the previous candidate failed TypeScript TS2344. Preserve runtime/dev version alignment, strict frozen pnpm lockfile, SSR builds, all CI, Phase A and security gates; no Step71.",
   "risk": "MEDIUM",
   "risk_floor": "MEDIUM",
   "owner": "BACKEND",
@@ -86,19 +86,23 @@
     "packages": [
       "@types/node",
       "tsx",
-      "@react-router/dev",
       "eslint",
       "typescript-eslint",
       "vite"
     ],
     "step71": "NOT_STARTED",
     "rebuilt_from_stale_pr": 443,
-    "rebuilt_from_head": "2eca46b440ecf0d5c34ed9787bf7a88d0eae0517"
+    "rebuilt_from_head": "2eca46b440ecf0d5c34ed9787bf7a88d0eae0517",
+    "current_deps_source_pr": 456,
+    "deferred_incompatible_dependency": {
+      "@react-router/dev": "8.5.3 -> kept 8.4.0 to match unchanged runtime 8.4.0"
+    },
+    "lock_reconstruction": "Deduced from prevalidated base @react-router/dev 8.4.0 package and snapshot, with new Vite peer fingerprint from donor lock; to be independently verified by GitHub frozen install and full test suites."
   },
   "acceptance_criteria": [
     {
       "id": "AC-001",
-      "description": "Only six development dependencies and their matching lockfile from #393 are rebased onto current main.",
+      "description": "Only five compatible development dependencies and their matching lockfile from #393 are rebased onto current main.",
       "verification": "dependency_diff_review",
       "mandatory": true
     },
