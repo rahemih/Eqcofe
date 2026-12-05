@@ -13,6 +13,7 @@
 | EQCOFE-GRAPH-LAYER-RETIREMENT-001 | Retire Graph/Graphify from active EQCOFE project workflow | MEDIUM | NOT_REQUIRED | `901542c71138406226474381909649067f8869e8` | 22000/36000/72000 |
 | EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance: exact owner-led security for maintenance PRs #440/#441/#442/#444 | HIGH | REQUIRED | `5f91657114f094a43725df621818bd91ee6c4270` | 16000/30000/62000 |
 | EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance — allow Step62-H internal security assurance for one exact test task | HIGH | REQUIRED | `1192d57fe0361910784843a0a75ee7cd0eccb187` | 16000/30000/62000 |
+| EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001 | Post-Step70 HIGH maintenance — Step62-H isolated test server lifecycle and port regression | HIGH | REQUIRED | `74e767ddc4175d15b99ed82584d993eb167c9b82` | 16000/24000/40000 |
 | EQCOFE-POST-STEP60-HANDOFF-SYNC-001 | Post-Step 60 Chat Handoff reconciliation | MEDIUM | NOT_REQUIRED | `316dc4066552b5cdd32142d80f43105f3b7c6934` | 12000/20000/40000 |
 | EQCOFE-STEP57-HIFI-001 | Step 57 high-fidelity UI and prototype acceptance | HIGH | REQUIRED | `0b67ff8929e8976a0c4ae27c86dcb048567ff4da` | N/A (legacy/no budget) |
 | EQCOFE-STEP57-STATE-SYNC-001 | Step 57 final canonical state synchronization | MEDIUM | NOT_REQUIRED | `58291bb8ee6f834d549524380d93c112e653d5ee` | N/A (legacy/no budget) |
@@ -201,4 +202,4 @@
 | MA-V1-ACC-MEDIUM-001 | V1 Acceptance MEDIUM R2 — telemetry terminal-state conflict hardening | MEDIUM | NOT_REQUIRED | `9017e0f25e9571568ed9acf4ca3ca977ce9e78f0` | 15000/25000/50000 |
 | MA-V1-ACCEPTANCE-CLOSURE-V16-R2-001 | V1.6 Phase 3 canonical acceptance closure R2 | HIGH | REQUIRED | `d7d235f5f240b8bea44bc607afa812b2f5bb12d4` | 30000/50000/90000 |
 
-Task contracts indexed: **195**.
+Task contracts indexed: **196**.

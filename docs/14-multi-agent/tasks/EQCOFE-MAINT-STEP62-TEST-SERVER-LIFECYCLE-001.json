@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001",
+  "title": "Post-Step70 HIGH maintenance — Step62-H isolated test server lifecycle and port regression",
+  "description": "Address observed intermittent #448/#447 Step62-H EADDRINUSE test-harness port collision safely; the exact orphan-PID cause remains a hypothesis. Preserve production semantics and every CI, PostgreSQL Phase A, Step57/58, security, branch protection, Scope Lock, and protected-merge gate. Step70 stays closed; no Step71.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "BACKEND",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "74e767ddc4175d15b99ed82584d993eb167c9b82"
+  },
+  "scope": {
+    "read": [
+      "apps/storefront/scripts/**",
+      "test/multi-agent/**",
+      "docs/14-multi-agent/**",
+      ".github/workflows/**"
+    ],
+    "write": [
+      "apps/storefront/scripts/verify-step62-acceptance.mjs",
+      "apps/storefront/scripts/test-server-process.mjs",
+      "test/multi-agent/step62-server-process.test.mjs",
+      "docs/14-multi-agent/tasks/EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "src/**",
+      "apps/admin/**",
+      "apps/storefront/app/**",
+      "database/**",
+      "contracts/**",
+      "scripts/**",
+      "pnpm-lock.yaml",
+      "package.json",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001-02"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 16000,
+    "soft_alert": 24000,
+    "hard_cap": 40000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "STEP62_TEST_SERVER_LIFECYCLE_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "apps/storefront/scripts/verify-step62-acceptance.mjs",
+        "apps/storefront/scripts/test-server-process.mjs",
+        "test/multi-agent/step62-server-process.test.mjs",
+        "docs/14-multi-agent/tasks/EQCOFE-MAINT-STEP62-TEST-SERVER-LIFECYCLE-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Governance PR #457 protected merge, postmerge verify, and terminal LOCK release",
+      "required_state": "COMPLETE",
+      "observed_state": "COMPLETE",
+      "blocking": false
+    },
+    {
+      "item": "Old Step62 maintenance PR #449 aborted/unmerged, and old LOCK released",
+      "required_state": "COMPLETE",
+      "observed_state": "COMPLETE",
+      "blocking": false
+    },
+    {
+      "item": "Exact new HEAD/Artifact security assessment, later owner risk and later distinct Human Gate",
+      "required_state": "COMPLETE_BEFORE_MERGE",
+      "observed_state": "PENDING",
+      "blocking": true
+    },
+    {
+      "item": "Provider CI, Phase A/PostgreSQL, Step57/58, CodeQL3, Merge Policy PASS and official protected merge",
+      "required_state": "ALL_PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "evidence": {
+    "incident_issue": "https://github.com/rahemih/Eqcofe/issues/447",
+    "preventive_issue": "https://github.com/rahemih/Eqcofe/issues/448",
+    "source_run": "https://github.com/rahemih/Eqcofe/actions/runs/46613083965",
+    "base_sha": "74e767ddc4175d15b99ed82584d993eb167c9b82",
+    "step71": "NOT_STARTED",
+    "no_product_semantics_change": true,
+    "rebuilt_from_aborted_pr": 449,
+    "old_head_sha": "c526e622fe6243c0a361011dd633b649ea09fede",
+    "old_lock_terminal": "https://github.com/rahemih/Eqcofe/pull/449#issuecomment-7433121428",
+    "governance_pr": 457,
+    "governance_merge_sha": "74e767ddc4175d15b99ed82584d993eb167c9b82",
+    "governance_lock_release": "https://github.com/rahemih/Eqcofe/pull/457#issuecomment-7433979920",
+    "candidate_type": "NEW_ARTIFACT_NO_INHERITED_GATES"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "mandatory": true,
+      "description": "Dynamic loopback port and isolated server process cleanup with two consecutive lifecycle test runs.",
+      "verification": "unit_repeat"
+    },
+    {
+      "id": "AC-002",
+      "mandatory": true,
+      "description": "Unrelated listener remains alive during server teardown.",
+      "verification": "negative_test"
+    },
+    {
+      "id": "AC-003",
+      "mandatory": true,
+      "description": "Original Step62-H SSR/browser/axe/API tests and Phase A remain enabled.",
+      "verification": "diff_review"
+    },
+    {
+      "id": "AC-004",
+      "mandatory": true,
+      "description": "CI, PostgreSQL, Step57, Step58 and CodeQL3 green on exact HEAD.",
+      "verification": "github_provider_checks"
+    },
+    {
+      "id": "AC-005",
+      "mandatory": true,
+      "description": "HIGH risk requires new exact-artifact security assessment and separate Human Gate, Scope Lock, deterministic Review, protected merge, exact-SHA postmerge and terminal lock release.",
+      "verification": "governance_gates"
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "required": [
+      "INTERNAL_SECURITY:ASSESSED",
+      "OWNER_RISK:ACCEPTED",
+      "HUMAN:APPROVED",
+      "LOCK:ACTIVE",
+      "REVIEW:PASS",
+      "POSTMERGE:PASS"
+    ],
+    "status": "PENDING",
+    "no_inherited_approvals": true
+  },
+  "process_improvement_links": [],
+  "incident_links": [
+    "https://github.com/rahemih/Eqcofe/issues/448"
+  ],
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "EXACT_TASK_ONLY_GOVERNED_BY_MERGED_PR_457_REQUIRES_NEW_ARTIFACT_OWNER_GATES"
+  }
+}
