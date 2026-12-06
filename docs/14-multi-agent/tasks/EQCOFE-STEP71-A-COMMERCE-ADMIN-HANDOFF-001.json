@@ -1,0 +1,194 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-STEP71-A-COMMERCE-ADMIN-HANDOFF-001",
+  "title": "Step 71-A Commerce administration canonical handoff and scope freeze",
+  "description": "Documentation/governance-only start: freeze AD-E-01..08 (55 OpenAPI obligations; 48 match controllers; 7 Admin order operations remain NO_ACTION), boundaries and gates. No runtime, Step72 or Issue #458 changes.",
+  "risk": "MEDIUM",
+  "risk_floor": "MEDIUM",
+  "owner": "PRODUCT_DESIGN",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "a6933d5476ff4018987d71ddbaa79041a7244f52"
+  },
+  "scope": {
+    "read": [
+      "docs/13-product-design/step56-commerce-operations-wireframes.json",
+      "contracts/http/openapi.yaml",
+      "src/generated/openapi.ts",
+      "apps/admin/**",
+      "src/modules/orders/presentation/orders.controller.ts",
+      "src/modules/payments/presentation/payments.controller.ts",
+      "src/modules/fulfillment/presentation/fulfillment.controller.ts",
+      "src/modules/cart/presentation/shipping-admin.controller.ts",
+      "src/modules/returns/presentation/returns.controller.ts",
+      "src/modules/warranty/presentation/warranty.controller.ts",
+      "docs/11-step-history/**",
+      "docs/12-current-state/**",
+      "docs/14-multi-agent/**"
+    ],
+    "write": [
+      "docs/11-step-history/STEP-71-A-COMMERCE-ADMIN-HANDOFF.md",
+      "docs/14-multi-agent/tasks/EQCOFE-STEP71-A-COMMERCE-ADMIN-HANDOFF-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "test/**",
+      "scripts/**",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-STEP71-A-COMMERCE-ADMIN-HANDOFF-001-01"
+  ],
+  "human_gate_required": false,
+  "token_budget": {
+    "expected_max": 30000,
+    "soft_alert": 50000,
+    "hard_cap": 92000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "STEP71_A_HANDOFF_MEDIUM",
+      "risk": "MEDIUM",
+      "paths": [
+        "docs/11-step-history/STEP-71-A-COMMERCE-ADMIN-HANDOFF.md",
+        "docs/14-multi-agent/tasks/EQCOFE-STEP71-A-COMMERCE-ADMIN-HANDOFF-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70 A–J terminal closure",
+      "required_state": "CANONICAL_COMPLETE",
+      "observed_state": "CANONICAL_COMPLETE",
+      "merge_sha": "5f91657114f094a43725df621818bd91ee6c4270",
+      "evidence": "https://github.com/rahemih/Eqcofe/pull/439#issuecomment-7252989884",
+      "blocking": false
+    }
+  ],
+  "evidence": {
+    "linear_issue": "HOS-75",
+    "canonical_main": "a6933d5476ff4018987d71ddbaa79041a7244f52",
+    "screen_count": 8,
+    "openapi_operation_count": 55,
+    "controller_match_count": 48,
+    "blocked_order_operations": [
+      "GET /admin/orders",
+      "GET /admin/orders/{id}",
+      "GET /admin/orders/{id}/allowed-actions",
+      "GET /admin/orders/{id}/timeline",
+      "POST /admin/orders/{id}/cancel",
+      "POST /admin/orders/{id}/complete",
+      "POST /admin/orders/{id}/confirm"
+    ],
+    "design_source": "docs/13-product-design/step56-commerce-operations-wireframes.json",
+    "catalog_generator": "scripts/multi-agent/docs-automation.mjs"
+  },
+  "frozen_execution_plan": [
+    {
+      "stage": "71-A",
+      "goal": "Documentation-only source discovery, scope freeze and canonical handoff",
+      "risk": "MEDIUM",
+      "human_gate": false
+    },
+    {
+      "stage": "71-B",
+      "goal": "Reconcile proven Backend/OpenAPI/generated contract and permission gaps; preserve blocked orders until verified",
+      "risk": "HIGH",
+      "human_gate": true
+    },
+    {
+      "stage": "71-C",
+      "goal": "Staff-only Admin read/permission/transport foundation and bounded read views",
+      "risk": "MEDIUM",
+      "human_gate": false
+    },
+    {
+      "stage": "71-D",
+      "goal": "Order lifecycle plus fulfillment, shipments and tracking; use pickup only with separately verified authority",
+      "risk": "HIGH",
+      "human_gate": true
+    },
+    {
+      "stage": "71-E",
+      "goal": "Payment reconciliation and refund lifecycle; no live provider activation",
+      "risk": "HIGH",
+      "human_gate": true
+    },
+    {
+      "stage": "71-F",
+      "goal": "Returns and warranty lifecycle with bounded outcomes and review controls",
+      "risk": "HIGH",
+      "human_gate": true
+    },
+    {
+      "stage": "71-G",
+      "goal": "Integrated Persian RTL, accessibility and state/error/authorization browser acceptance",
+      "risk": "MEDIUM",
+      "human_gate": false
+    },
+    {
+      "stage": "71-H",
+      "goal": "Canonical verification, final lock release and Linear reconciliation; no Step72 start",
+      "risk": "MEDIUM",
+      "human_gate": false
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Verify terminal Step70 closure and exact canonical base.",
+      "verification": "live_main_and_terminal_evidence",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Trace AD-E-01..08 to 55 design/OpenAPI obligations and 48 staff controller path matches.",
+      "verification": "step56_surface_operation_audit",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "Keep the seven contract-only Admin order operations NO_ACTION; do not substitute customer credentials or invent a pickup command.",
+      "verification": "authority_negative_assertions",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "Limit the diff to exact history, task contract and generated catalog paths; no Step72 or Issue #458 work.",
+      "verification": "deterministic_scope_check",
+      "mandatory": true
+    },
+    {
+      "id": "AC-005",
+      "description": "Block 71-B mutation until applicable CI, review, lock, protected merge, exact-SHA postmerge verification, lock release and Linear sync.",
+      "verification": "canonical_transport",
+      "mandatory": true
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "artifact_bound_gates": [
+      "REVIEW",
+      "LOCK"
+    ],
+    "trusted_github_transport_login": "rahemih",
+    "rule": "No Owner Human Gate for this docs-only MEDIUM candidate unless risk escalates; retain all applicable controls."
+  },
+  "pre_mutation_gates": {
+    "graph_health": "RETIRED_AND_OUT_OF_SCOPE",
+    "human_gate": "NOT_REQUIRED"
+  }
+}
