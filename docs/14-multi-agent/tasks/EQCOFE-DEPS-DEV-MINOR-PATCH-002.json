@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-DEPS-DEV-MINOR-PATCH-002",
+  "title": "Post-Step70 MEDIUM maintenance — developer tooling updates on post-#461 main",
+  "description": "Rebuild stale #451 dev dependency maintenance on protected main after #461 secured and aligned React Router 8.5.3 with Vite 8.4.0. Raise only the remaining four dev-package families: @types/node (root+apps), tsx (root), eslint and typescript-eslint (admin+storefront). Preserve React Router runtime/dev=8.5.3, Vite 8.4.0 and all previously merged runtime/NestJS patches and workspace overrides. The pnpm v9 lockfile and Task Catalog must be regenerated with real pnpm 11.21.0 and docs-automation.mjs, never by manually transplanting stale lock. No workflows, application code, auth/payment/database, unrelated packages or Step71. All exact-head CI/Phase A/Step57/58/CodeQL and Medium scope/review/lock/merge-policy required.",
+  "risk": "MEDIUM",
+  "risk_floor": "MEDIUM",
+  "owner": "BACKEND",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "3c8873f243444026d37f07130d7882f5ae10609f"
+  },
+  "scope": {
+    "read": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "apps/storefront/package.json",
+      "docs/14-multi-agent/**"
+    ],
+    "write": [
+      "package.json",
+      "apps/admin/package.json",
+      "apps/storefront/package.json",
+      "pnpm-lock.yaml",
+      "docs/14-multi-agent/tasks/EQCOFE-DEPS-DEV-MINOR-PATCH-002.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/storefront/app/**",
+      "apps/storefront/scripts/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "scripts/**",
+      "test/**",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**",
+      "pnpm-workspace.yaml"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-DEPS-DEV-MINOR-PATCH-002-03"
+  ],
+  "human_gate_required": false,
+  "token_budget": {
+    "expected_max": 15000,
+    "soft_alert": 25000,
+    "hard_cap": 50000
+  },
+  "max_repair_cycles": 2,
+  "task_risk_rules": [
+    {
+      "id": "DEV_DEPENDENCY_MINOR_PATCH_MEDIUM",
+      "risk": "MEDIUM",
+      "paths": [
+        "package.json",
+        "apps/admin/package.json",
+        "apps/storefront/package.json",
+        "pnpm-lock.yaml",
+        "docs/14-multi-agent/tasks/EQCOFE-DEPS-DEV-MINOR-PATCH-002.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70-J canonical closure",
+      "required_state": "CLOSED",
+      "observed_state": "CLOSED",
+      "blocking": false
+    },
+    {
+      "item": "Fresh exact head provider CI/Phase A/Step58/CodeQL and lock",
+      "required_state": "PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "evidence": {
+    "source_pr": 451,
+    "source_head": "22ccc478ca2ab681a91a2fc29a99e3a36d4cd1e0",
+    "main_after_protected_runtime_merge": "3c8873f243444026d37f07130d7882f5ae10609f",
+    "governance": "MEDIUM_NO_HUMAN_GATE",
+    "dev_changes_only": [
+      "@types/node",
+      "tsx",
+      "eslint",
+      "typescript-eslint"
+    ],
+    "already_at_target": [
+      "vite@8.4.0",
+      "@react-router/dev@8.5.3",
+      "react-router@8.5.3"
+    ],
+    "security": "POST_PNPM_AUDIT_PENDING",
+    "pnpm_lock": "GITHUB_RUNNER_REGEN_PENDING",
+    "step71": "NOT_STARTED",
+    "pr_event_correction": "Fresh synchronize event after PR #462 body was amended to include exact Task Contract reference; old provider checks FAIL on stale original event payload and old artifact cannot be reused",
+    "superseded_failed_pr_head": "805fd2b63d5be1ecfb865b756faac1377f2d07d4",
+    "previous_lock_id": "LOCK-EQCOFE-DEPS-DEV-MINOR-PATCH-002-02"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Only @types/node, tsx, eslint and typescript-eslint dev dependencies are upgraded on exact post-#461 main; retain runtime/Router 8.5.3 + Vite 8.4.0 and existing workspace overrides.",
+      "verification": "dependency_diff_review",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Real pnpm@11.21.0 regenerates compatible pnpm v9 lockfile, pnpm frozen install succeeds, and HIGH/CRITICAL pnpm audit findings remain zero; generated Task Catalog matches task contracts.",
+      "verification": "frozen_install_and_lock_policy",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "All required exact-head Canonical CI, PostgreSQL Phase A, Step57/58, all 3 CodeQL analyzers and deterministic merge-policy verification pass.",
+      "verification": "exact_head_ci",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "No application source, backend source, workflow, API, migration, deployment, Roadmap, current-state or product-design mutation enters this task.",
+      "verification": "deterministic_scope_check",
+      "mandatory": true
+    },
+    {
+      "id": "AC-005",
+      "description": "MEDIUM-risk transport requires exact-artifact REVIEW and LOCK evidence plus required status checks. This task itself does not authorize merge.",
+      "verification": "medium_risk_dependency_transport",
+      "mandatory": true
+    },
+    {
+      "id": "AC-006",
+      "mandatory": true,
+      "description": "React Router 8.5.3 runtime/dev + Vite 8.4.0 SSR builds, admin and storefront typechecks and browser acceptance remain successful on exact HEAD.",
+      "verification": "frontend_build_step58_browser"
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "required": [
+      "REVIEW",
+      "LOCK",
+      "VERIFICATION",
+      "CODEQL"
+    ],
+    "status": "PENDING",
+    "no_approval_inheritance": true
+  },
+  "process_improvement_links": [],
+  "incident_links": []
+}

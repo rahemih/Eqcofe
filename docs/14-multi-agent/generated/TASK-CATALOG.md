@@ -7,6 +7,7 @@
 | --- | --- | --- | --- | --- | --- |
 | EQCOFE-DEPS-ACTIONS-PNPM-002 | Post-Step70 HIGH maintenance — pin pnpm/action-setup 6.1.0 in four workflows | HIGH | REQUIRED | `8bd896f39c8a0062258a46ab10410e3df8c51b94` | 20000/32000/64000 |
 | EQCOFE-DEPS-DEV-MINOR-PATCH-001 | Governed development dependency refresh replacing Dependabot PR #165 | MEDIUM | NOT_REQUIRED | `a51f2ebe088febb866d36de6e5fc38f001786026` | 15000/25000/50000 |
+| EQCOFE-DEPS-DEV-MINOR-PATCH-002 | Post-Step70 MEDIUM maintenance — developer tooling updates on post-#461 main | MEDIUM | NOT_REQUIRED | `3c8873f243444026d37f07130d7882f5ae10609f` | 15000/25000/50000 |
 | EQCOFE-DEPS-NESTJS-MINOR-PATCH-001 | Governed NestJS minor/patch dependency refresh replacing Dependabot PR #145 | HIGH | REQUIRED | `369ae0c4e1360034040a0891384baa87cd123cbb` | 20000/32000/64000 |
 | EQCOFE-DEPS-NESTJS-MINOR-PATCH-002 | Post-Step70 HIGH maintenance — NestJS 11.2.12 and Swagger 11.4.8 (five updates) | HIGH | REQUIRED | `fb36db23451b372d0d2b9d364f7da55c37c0a25f` | 20000/32000/64000 |
 | EQCOFE-DEPS-RUNTIME-PATCH-001 | Governed runtime patch dependency refresh replacing Dependabot PR #174 | HIGH | REQUIRED | `fe42b0122854fa08e34380928bed546271a8ac6e` | 18000/30000/60000 |
@@ -204,4 +205,4 @@
 | MA-V1-ACC-MEDIUM-001 | V1 Acceptance MEDIUM R2 — telemetry terminal-state conflict hardening | MEDIUM | NOT_REQUIRED | `9017e0f25e9571568ed9acf4ca3ca977ce9e78f0` | 15000/25000/50000 |
 | MA-V1-ACCEPTANCE-CLOSURE-V16-R2-001 | V1.6 Phase 3 canonical acceptance closure R2 | HIGH | REQUIRED | `d7d235f5f240b8bea44bc607afa812b2f5bb12d4` | 30000/50000/90000 |
 
-Task contracts indexed: **198**.
+Task contracts indexed: **199**.
