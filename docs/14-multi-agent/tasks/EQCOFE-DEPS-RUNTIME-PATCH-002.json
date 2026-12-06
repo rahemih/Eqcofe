@@ -1,0 +1,176 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-DEPS-RUNTIME-PATCH-002",
+  "title": "Post-Step70 HIGH maintenance — six runtime patch dependencies",
+  "description": "Clean current-main successor to stale Dependabot PR #423, separate from NestJS and development dependency updates. Upgrade Fastify helmet, Kysely, pg, isbot, React, React DOM, @types/react compatibility and matching frozen pnpm lock. No source, API, migrations, workflow or Step71. Security and correctness gates compulsory.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "BACKEND",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "6d2d3a2470adb95fd7f19e185975088ba784b27d"
+  },
+  "scope": {
+    "read": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "docs/14-multi-agent/**"
+    ],
+    "write": [
+      "package.json",
+      "apps/admin/package.json",
+      "apps/storefront/package.json",
+      "pnpm-lock.yaml",
+      "docs/14-multi-agent/tasks/EQCOFE-DEPS-RUNTIME-PATCH-002.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/admin/app/**",
+      "apps/admin/scripts/**",
+      "apps/storefront/app/**",
+      "apps/storefront/scripts/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "scripts/**",
+      "test/**",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-DEPS-RUNTIME-PATCH-002-02"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 18000,
+    "soft_alert": 30000,
+    "hard_cap": 60000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "RUNTIME_PATCH_SUPPLY_CHAIN_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "package.json",
+        "apps/admin/package.json",
+        "apps/storefront/package.json",
+        "pnpm-lock.yaml",
+        "docs/14-multi-agent/tasks/EQCOFE-DEPS-RUNTIME-PATCH-002.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "item": "Step70 closed, #459/#460 terminal lock released and protected main verified",
+      "required_state": "COMPLETE",
+      "observed_state": "COMPLETE",
+      "blocking": false
+    },
+    {
+      "item": "Generated lockfile exact frozen install, canonical CI, PostgreSQL, Step57/58, CodeQL3",
+      "required_state": "ALL_PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    },
+    {
+      "item": "New exact-head internal security then separate Owner Risk and later Human Gate",
+      "required_state": "SEPARATE_OWNER_APPROVALS",
+      "observed_state": "NOT_GRANTED",
+      "blocking": true
+    },
+    {
+      "item": "Fresh Review PASS and protected merge with postmerge checks and terminal lock release",
+      "required_state": "ALL_PASS",
+      "observed_state": "PENDING",
+      "blocking": true
+    }
+  ],
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "evidence": {
+    "supersedes_dependabot_pr": 423,
+    "original_head": "8c0f4203852b8950d2cdaf3488975b0148270f16",
+    "base_sha": "6d2d3a2470adb95fd7f19e185975088ba784b27d",
+    "donor_lock_blob": "3a31aefadb4c323dc290fd22ba7d6d3d4d8b6194",
+    "packages": [
+      "@fastify/helmet",
+      "kysely",
+      "pg",
+      "isbot",
+      "react",
+      "react-dom",
+      "@types/react"
+    ],
+    "user_visible_package_count": 6,
+    "step71": "NOT_STARTED",
+    "rebuilt_from_stale_pr": 444,
+    "rebuilt_from_head": "6f8e4a537a4d2cd5512dad9d18df57b0c821bedc",
+    "rebuilt_from_old_pr": 452,
+    "rebuilt_from_old_head": "5e8e1e10e22160b44afda743baf7220d6f794373",
+    "prior_governance_merge_sha": "6d2d3a2470adb95fd7f19e185975088ba784b27d",
+    "prior_owner_decisions_inherited": false,
+    "lock_reconstruction": "THREE_WAY_SNAPSHOT_MERGE_FROM_PROVENANCE_LOCKFILES; MUST PASS FROZEN PNPM CI",
+    "old_base_lock_sha": "84d1bf515e3ab3f4a5287fc84f02f290c1fd627f",
+    "old_candidate_lock_sha": "3a31aefadb4c323dc290fd22ba7d6d3d4d8b6194",
+    "new_main_lock_sha": "8f508cfe01b4a5f2070430f16670309596c85dc1"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "mandatory": true,
+      "description": "Only source-confirmed six runtime patch dependency updates plus @types/react consistency and exact frozen lock; no application code.",
+      "verification": "dependency_diff_review"
+    },
+    {
+      "id": "AC-002",
+      "mandatory": true,
+      "description": "Frozen pnpm install and security supply-chain checks succeed; PostgreSQL migration/transaction regression tests pass.",
+      "verification": "ci_phase_a_safety"
+    },
+    {
+      "id": "AC-003",
+      "mandatory": true,
+      "description": "Full Backend build/tests, Admin and Storefront SSR/browser, Canonical CI, Phase A, Step57/58 where applicable, three CodeQL analyzer checks pass on exact HEAD.",
+      "verification": "provider_verification"
+    },
+    {
+      "id": "AC-004",
+      "mandatory": true,
+      "description": "Fresh HIGH artifact-bound independent security or explicit owner-accepted internal security assessment, later owner Human Gate, Scope Lock and deterministic Review PASS.",
+      "verification": "high_risk_governance"
+    },
+    {
+      "id": "AC-005",
+      "mandatory": true,
+      "description": "Only protected merge workflow dispatch, exact merge SHA postmerge tests and three CodeQL provider checks, terminal LOCK:RELEASED.",
+      "verification": "protected_merge"
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "required": [
+      "SECURITY",
+      "REVIEW",
+      "HUMAN",
+      "LOCK",
+      "VERIFICATION"
+    ],
+    "status": "PENDING",
+    "no_approval_inheritance": true
+  },
+  "process_improvement_links": [],
+  "incident_links": [],
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW",
+    "activation_scope": "EXACT_TASK_ONLY_MERGED_PR_446_NEW_PER_ARTIFACT_OWNER_GATES_REQUIRED"
+  }
+}
