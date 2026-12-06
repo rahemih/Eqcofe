@@ -41,7 +41,7 @@
     ]
   },
   "requested_lock_ids": [
-    "LOCK-EQCOFE-DEPS-DEV-MINOR-PATCH-002-02"
+    "LOCK-EQCOFE-DEPS-DEV-MINOR-PATCH-002-03"
   ],
   "human_gate_required": false,
   "token_budget": {
@@ -96,7 +96,10 @@
     ],
     "security": "POST_PNPM_AUDIT_PENDING",
     "pnpm_lock": "GITHUB_RUNNER_REGEN_PENDING",
-    "step71": "NOT_STARTED"
+    "step71": "NOT_STARTED",
+    "pr_event_correction": "Fresh synchronize event after PR #462 body was amended to include exact Task Contract reference; old provider checks FAIL on stale original event payload and old artifact cannot be reused",
+    "superseded_failed_pr_head": "805fd2b63d5be1ecfb865b756faac1377f2d07d4",
+    "previous_lock_id": "LOCK-EQCOFE-DEPS-DEV-MINOR-PATCH-002-02"
   },
   "acceptance_criteria": [
     {
