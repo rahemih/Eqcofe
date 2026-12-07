@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ASSURANCE_MODE, evaluateInternalSecurityEvidence } from '../../scripts/multi-agent/owner-internal-security-assurance.mjs';
+import { ASSURANCE_MODE, evaluateInternalSecurityEvidence, parseCanonicalOwnerAssurancePolicy } from '../../scripts/multi-agent/owner-internal-security-assurance.mjs';
 const sha='a'.repeat(40), hash='b'.repeat(64), task='EQCOFE-STEP70-G-B1-BACKEND-REASON-ALIAS-001';
 const cfg={mode:ASSURANCE_MODE,governance_issue:'https://github.com/rahemih/Eqcofe/issues/399',risk_acknowledgement:'NO_INDEPENDENT_HUMAN_SECURITY_REVIEW'};
 function fixture(){
@@ -212,4 +212,35 @@ test('Step62 exact HIGH governance fails closed without separate ordered owner g
       assert.ok(v.blockers.length>0,id);
     }
   }
+});
+
+test('canonical global policy accepts only the versioned project-wide mode', () => {
+  const valid={schema_version:1,scope:'ALL_HIGH_EQCOFE_TASKS',mode:ASSURANCE_MODE};
+  assert.equal(parseCanonicalOwnerAssurancePolicy(JSON.stringify(valid)),true);
+  for(const a of [{...valid,mode:'NO_SECURITY'},{...valid,scope:'*'},{...valid,enabled:true},null]){
+    assert.throws(()=>parseCanonicalOwnerAssurancePolicy(JSON.stringify(a)),/CANONICAL_OWNER_ASSURANCE_POLICY_INVALID/);
+  }
+});
+function globalTask(f){
+  f.project_wide=true; f.effective_risk='HIGH';
+  f.contract.task_id='EQCOFE-STEP71-B1-NOT-ON-LEGACY-ALLOWLIST';
+  delete f.contract.owner_internal_security_assurance;
+  f.current.INTERNAL_SECURITY.task_id=f.contract.task_id;
+  f.current.OWNER_RISK.task_id=f.contract.task_id;
+}
+test('new project-wide HIGH work does not require legacy allowlist or independent reviewer',()=>{
+  const v=result(globalTask);
+  assert.equal(v.status,'INTERNAL_EVIDENCE_VERIFIED');
+  assert.equal(v.human_reviewer_independent,false);
+});
+test('global mode still rejects wrong risk, missing owner gate, provider evidence or findings',()=>{
+  for(const alter of [
+    f=>{f.effective_risk='MEDIUM';},
+    f=>{f.contract.human_gate_required=false;},
+    f=>{delete f.current.OWNER_RISK;},
+    f=>{f.check_runs.pop();},
+    f=>{f.current.INTERNAL_SECURITY.unresolved_critical=1;},
+    f=>{f.current.INTERNAL_SECURITY.artifact_hash='c'.repeat(64);},
+    f=>{f.current.HUMAN={comment_id:25};},
+  ]) assert.equal(result(f=>{globalTask(f);alter(f)}).status,'BLOCKED');
 });
