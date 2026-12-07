@@ -538,3 +538,41 @@ test('owner-only assurance explicitly identifies non-independent verified path, 
   input.gate_evidence.current.OWNER_RISK.head_sha='f'.repeat(40);
   assert.ok(evaluateMergePolicy(input).blockers.includes('EXACT_ARTIFACT_OWNER_RISK_ACCEPTANCE_MISSING'));
 });
+
+test('canonical owner policy never accepts an independent SECURITY comment in place of mandatory owner evidence', () => {
+  const input = policyInput({project_wide_owner_assurance:true});
+  assert.equal(input.gate_evidence.current.SECURITY.status,'PASS');
+  const r=evaluateMergePolicy(input);
+  assert.equal(r.merge_eligible,false);
+  assert.equal(r.security_assurance.status,'BLOCKED');
+  assert.ok(r.blockers.includes('EXACT_ARTIFACT_OWNER_RISK_ACCEPTANCE_MISSING'));
+  assert.ok(r.blockers.includes('INTERNAL_SECURITY_ASSESSMENT_INVALID'));
+  assert.ok(r.blockers.includes('CODEQL_PROVIDER_DATA_MISSING'));
+  assert.ok(!r.blockers.includes('SECURITY_PASS_MISSING'));
+});
+
+test('global policy activates only from verified base, not candidate worktree', async () => {
+  const {mkdtempSync,mkdirSync,writeFileSync,rmSync}=await import('node:fs');
+  const {join,dirname}=await import('node:path');
+  const {tmpdir}=await import('node:os');
+  const {execFileSync}=await import('node:child_process');
+  const {canonicalProjectOwnerAssurance}=await import('../../scripts/multi-agent/merge-policy-controller.mjs');
+  const dir=mkdtempSync(join(tmpdir(),'eqcofe-assurance-'));
+  const git=(...args)=>execFileSync('git',['-c','user.name=Test','-c','user.email=test@example.com',...args],{cwd:dir,encoding:'utf8'}).trim();
+  try {
+    git('init','-q');
+    git('commit','--allow-empty','-qm','legacy base');
+    const before=git('rev-parse','HEAD');
+    const p=join(dir,'docs/14-multi-agent/security-assurance-policy.json');
+    mkdirSync(dirname(p),{recursive:true});
+    writeFileSync(p,JSON.stringify({schema_version:1,scope:'ALL_HIGH_EQCOFE_TASKS',mode:'OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE'}));
+    assert.equal(canonicalProjectOwnerAssurance(before,dir),false);
+    git('add','.');git('commit','-qm','new candidate');
+    const after=git('rev-parse','HEAD');
+    assert.equal(canonicalProjectOwnerAssurance(before,dir),false);
+    assert.equal(canonicalProjectOwnerAssurance(after,dir),true);
+    writeFileSync(p,'{}');
+    git('add','.');git('commit','-qm','invalid policy');
+    assert.throws(()=>canonicalProjectOwnerAssurance(git('rev-parse','HEAD'),dir),/CANONICAL_OWNER_ASSURANCE_POLICY_INVALID/);
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});

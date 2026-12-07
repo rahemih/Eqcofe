@@ -2,7 +2,7 @@
 
 Status: `IN_PROGRESS / HIGH / NOT_CANONICAL`; this is the first 71-B evidence checkpoint, not 71-B closure or a runtime implementation. [HOS-75](https://linear.app/hossein123/issue/HOS-75/step-71-orders-payments-fulfillment-and-after-sales-administration).
 
-Pinned base: `54e4748458eb9a9f3d526f36fcb32bb873cfe76a`. 71-A merged via [the official workflow](https://github.com/rahemih/Eqcofe/actions/runs/47748651003) and its [exact lock was released](https://github.com/rahemih/Eqcofe/pull/463#issuecomment-7471772462).
+Pinned audit base: `9a97948be386315c83afdf16540d2b7dc705e686`. The 71-A predecessor landed at `54e4748458eb9a9f3d526f36fcb32bb873cfe76a` via [the official workflow](https://github.com/rahemih/Eqcofe/actions/runs/47748651003) and its [exact lock was released](https://github.com/rahemih/Eqcofe/pull/463#issuecomment-7471772462).
 
 ## Reconciliation matrix
 
@@ -81,4 +81,4 @@ Scope is Step56-E AD-E-01–08. All 55 distinct method/path pairs are present in
 2. B3: resolve confirm/cancel/complete one command at a time, keeping unsupported commands unavailable. Validate state transition, ownership/role, audit, idempotency, events and consequential side effects before enabling anything; no changes in this PR.
 3. B4: quantify remaining DTO, permission, Step-Up and idempotency differences for the 48 existing routes, and close 71-B only with explicit dispositions and exact provider evidence. 71-C is not authorized by this audit.
 
-This PR changes only this history, the task contract and generated catalog. Stage 71-B retains HIGH and the applicable independent security/owner gates. No runtime, OpenAPI, generated SDK, UI, database, workflows, Step72, or Issue #458 changes.
+This PR changes only this history, the task contract and generated catalog. This artifact remains HIGH. Under the [canonical owner-assurance policy](https://github.com/rahemih/Eqcofe/pull/465), this exact version requires a documented internal assessment, separate owner risk acceptance and a later Human Gate. No locks or approvals are inherited. No runtime, OpenAPI, generated SDK, UI, database, workflows, Step72, or Issue #458 changes.

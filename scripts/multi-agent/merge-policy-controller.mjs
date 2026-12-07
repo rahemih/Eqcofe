@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { buildArtifactBinding } from './artifact-hash-generator.mjs';
-import { evaluateInternalSecurityEvidence } from './owner-internal-security-assurance.mjs';
+import { evaluateInternalSecurityEvidence, OWNER_ASSURANCE_POLICY_PATH, parseCanonicalOwnerAssurancePolicy } from './owner-internal-security-assurance.mjs';
 import {
   normalizeRepoPath,
   normalizeScopePattern,
@@ -261,6 +261,7 @@ export function evaluateMergePolicy({
   required_ci = {},
   require_required_ci = true,
   codeql_check_runs = null,
+  project_wide_owner_assurance = false,
 }) {
   const contract = normalizeContract(task_contract);
   const artifact = assertObject(artifact_binding, 'ARTIFACT_BINDING_REQUIRED');
@@ -325,15 +326,17 @@ export function evaluateMergePolicy({
   }
   let securityAssurance = { mode: 'INDEPENDENT_SECURITY', status: 'NOT_EXECUTED' };
   if (effectiveRisk === 'HIGH') {
-    if (gatePass(evidence.SECURITY, 'PASS')) {
+    if (!project_wide_owner_assurance && gatePass(evidence.SECURITY, 'PASS')) {
       securityAssurance = { mode: 'INDEPENDENT_SECURITY', status: 'PASS' };
-    } else if (contract.owner_internal_security_assurance !== undefined) {
+    } else if (project_wide_owner_assurance || contract.owner_internal_security_assurance !== undefined) {
       securityAssurance = evaluateInternalSecurityEvidence({
         contract,
         head_sha: artifact.commit_sha,
         artifact_hash: artifactHash,
         current: evidence,
         check_runs: codeql_check_runs,
+        project_wide: project_wide_owner_assurance,
+        effective_risk: effectiveRisk,
       });
       blockers.push(...securityAssurance.blockers);
     } else blockers.push('SECURITY_PASS_MISSING');
@@ -601,6 +604,15 @@ function loadProjectMap() {
   return loadJson('.eqcofe/project-map.json', 'PROJECT_MAP_REQUIRED');
 }
 
+export function canonicalProjectOwnerAssurance(baseSha, cwd = process.cwd()) {
+  if (!/^[a-f0-9]{40}$/i.test(baseSha)) throw new Error('OWNER_ASSURANCE_BASE_SHA_INVALID');
+  const tracked = execFileSync('git', ['ls-tree', '--full-tree', '--name-only', baseSha, '--', OWNER_ASSURANCE_POLICY_PATH], { encoding: 'utf8', cwd }).trim();
+  if (tracked === '') return false;
+  if (tracked !== OWNER_ASSURANCE_POLICY_PATH) throw new Error('OWNER_ASSURANCE_POLICY_PATH_INVALID');
+  const canonical = execFileSync('git', ['show', baseSha + ':' + OWNER_ASSURANCE_POLICY_PATH], { encoding: 'utf8', cwd });
+  return parseCanonicalOwnerAssurancePolicy(canonical);
+}
+
 async function commonPrContext({ repository, pr, token, api_url }) {
   validatePrTrustBoundary(pr, repository);
   const headSha = pr.head.sha;
@@ -633,7 +645,7 @@ async function commonPrContext({ repository, pr, token, api_url }) {
   });
   const projectMap = loadProjectMap();
   if (projectMap.repository_sha !== headSha) throw new Error(`PROJECT_MAP_HEAD_MISMATCH:${projectMap.repository_sha}:${headSha}`);
-  return { contractPath, contract, artifact, evidence, protection, projectMap, headSha, trustedOwnerLogin };
+  return { contractPath, contract, artifact, evidence, protection, projectMap, headSha, trustedOwnerLogin, projectWideOwnerAssurance: canonicalProjectOwnerAssurance(pr.base.sha) };
 }
 
 async function runCiPr() {
@@ -658,7 +670,7 @@ async function runCiPr() {
     artifact_hash: context.artifact.artifact_hash,
     head_sha: context.headSha,
   });
-  const codeQlRuns = context.contract.owner_internal_security_assurance
+  const codeQlRuns = (context.projectWideOwnerAssurance || context.contract.owner_internal_security_assurance)
     ? await fetchExactCodeQlCheckRuns({ repository, sha: context.headSha, token, api_url })
     : null;
   const result = evaluateMergePolicy({
@@ -669,6 +681,7 @@ async function runCiPr() {
     gate_evidence: context.evidence,
     deterministic_review: deterministicReview,
     codeql_check_runs: codeQlRuns,
+    project_wide_owner_assurance: context.projectWideOwnerAssurance,
     protection: context.protection,
     require_required_ci: false,
   });
@@ -725,7 +738,7 @@ async function runMergePr(prNumberInput) {
     artifact_hash: context.artifact.artifact_hash,
     head_sha: context.headSha,
   });
-  const codeQlRuns = context.contract.owner_internal_security_assurance
+  const codeQlRuns = (context.projectWideOwnerAssurance || context.contract.owner_internal_security_assurance)
     ? await fetchExactCodeQlCheckRuns({ repository, sha: context.headSha, token, api_url })
     : null;
   const result = evaluateMergePolicy({
@@ -736,6 +749,7 @@ async function runMergePr(prNumberInput) {
     gate_evidence: context.evidence,
     deterministic_review: deterministicReview,
     codeql_check_runs: codeQlRuns,
+    project_wide_owner_assurance: context.projectWideOwnerAssurance,
     protection: context.protection,
     required_ci: requiredCi,
     require_required_ci: true,

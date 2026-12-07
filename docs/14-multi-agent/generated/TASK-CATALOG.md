@@ -13,6 +13,7 @@
 | EQCOFE-DEPS-RUNTIME-PATCH-001 | Governed runtime patch dependency refresh replacing Dependabot PR #174 | HIGH | REQUIRED | `fe42b0122854fa08e34380928bed546271a8ac6e` | 18000/30000/60000 |
 | EQCOFE-DEPS-RUNTIME-PATCH-002 | Post-Step70 HIGH maintenance — runtime security dependency patches | HIGH | REQUIRED | `6d2d3a2470adb95fd7f19e185975088ba784b27d` | 18000/30000/60000 |
 | EQCOFE-FRONTEND-CONSTITUTION-DRAFT-001 | Refresh Frontend Constitution Draft after Step 58 canonical foundation | MEDIUM | NOT_REQUIRED | `d6ccf594acc3997c31d8c8ec4afd817249650a95` | 18000/28000/56000 |
+| EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001 | Project-wide owner-accepted internal security assurance migration | HIGH | REQUIRED | `54e4748458eb9a9f3d526f36fcb32bb873cfe76a` | 25000/45000/85000 |
 | EQCOFE-GRAPH-LAYER-RETIREMENT-001 | Retire Graph/Graphify from active EQCOFE project workflow | MEDIUM | NOT_REQUIRED | `901542c71138406226474381909649067f8869e8` | 22000/36000/72000 |
 | EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance: exact owner-led security for maintenance PRs #440/#441/#442/#444 | HIGH | REQUIRED | `5f91657114f094a43725df621818bd91ee6c4270` | 16000/30000/62000 |
 | EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance — allow Step62-H internal security assurance for one exact test task | HIGH | REQUIRED | `1192d57fe0361910784843a0a75ee7cd0eccb187` | 16000/30000/62000 |
@@ -161,7 +162,7 @@
 | EQCOFE-STEP70-I-INTEGRATED-ACCEPTANCE-001 | Step70-I integrated Inventory Procurement POS production SSR and browser acceptance | MEDIUM | NOT_REQUIRED | `2a7a0151af2bc4f1aa29c61f8c2511a36f761ca0` | 40000/64000/95000 |
 | EQCOFE-STEP70-J-CLOSURE-001 | Step70-J final canonical verification, documentation reconciliation and Step71 handoff gate | MEDIUM | NOT_REQUIRED | `0145aa4c89df7766950c2967d9a12301abfc741f` | 38000/65000/94000 |
 | EQCOFE-STEP71-A-COMMERCE-ADMIN-HANDOFF-001 | Step 71-A Commerce administration canonical handoff and scope freeze | MEDIUM | NOT_REQUIRED | `a6933d5476ff4018987d71ddbaa79041a7244f52` | 30000/50000/92000 |
-| EQCOFE-STEP71-B1-COMMERCE-CONTRACT-AUTHORITY-001 | Step 71-B1 Commerce contract authority audit | HIGH | REQUIRED | `54e4748458eb9a9f3d526f36fcb32bb873cfe76a` | 24000/44000/85000 |
+| EQCOFE-STEP71-B1-COMMERCE-CONTRACT-AUTHORITY-001 | Step 71-B1 Commerce contract authority audit | HIGH | REQUIRED | `9a97948be386315c83afdf16540d2b7dc705e686` | 24000/44000/85000 |
 | MA-AGENT-A0-ORCHESTRATOR-001 | A0 — Orchestrator / Engineering Manager Prompt | LOW | NOT_REQUIRED | `f7919991e619d416360e74a542741ef21c70f732` | 10000/16000/32000 |
 | MA-AGENT-A1-SPEC-001 | A1 — Specification & Research Prompt | LOW | NOT_REQUIRED | `120898df57138b301560e7d9b9f1b3f5da03e982` | 10000/16000/32000 |
 | MA-AGENT-A10-EVIDENCE-001 | A10 — Evidence & Documentation Prompt | LOW | NOT_REQUIRED | `bdf8fccde4ca40cced48381ad3be2e0461ade535` | 12000/18000/35000 |
@@ -207,4 +208,4 @@
 | MA-V1-ACC-MEDIUM-001 | V1 Acceptance MEDIUM R2 — telemetry terminal-state conflict hardening | MEDIUM | NOT_REQUIRED | `9017e0f25e9571568ed9acf4ca3ca977ce9e78f0` | 15000/25000/50000 |
 | MA-V1-ACCEPTANCE-CLOSURE-V16-R2-001 | V1.6 Phase 3 canonical acceptance closure R2 | HIGH | REQUIRED | `d7d235f5f240b8bea44bc607afa812b2f5bb12d4` | 30000/50000/90000 |
 
-Task contracts indexed: **201**.
+Task contracts indexed: **202**.

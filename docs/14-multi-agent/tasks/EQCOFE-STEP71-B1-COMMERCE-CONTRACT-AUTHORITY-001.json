@@ -9,7 +9,7 @@
   "canonical": {
     "repository": "rahemih/Eqcofe",
     "branch": "main",
-    "base_sha": "54e4748458eb9a9f3d526f36fcb32bb873cfe76a"
+    "base_sha": "9a97948be386315c83afdf16540d2b7dc705e686"
   },
   "scope": {
     "read": [
@@ -60,7 +60,7 @@
     }
   ],
   "requested_lock_ids": [
-    "LOCK-EQCOFE-STEP71-B1-COMMERCE-CONTRACT-AUTHORITY-001-01"
+    "LOCK-EQCOFE-STEP71-B1-COMMERCE-CONTRACT-AUTHORITY-001-02"
   ],
   "human_gate_required": true,
   "token_budget": {
@@ -76,6 +76,14 @@
       "observed_state": "CANONICAL_COMPLETE",
       "merge_sha": "54e4748458eb9a9f3d526f36fcb32bb873cfe76a",
       "evidence": "https://github.com/rahemih/Eqcofe/pull/463#issuecomment-7471772462",
+      "blocking": false
+    },
+    {
+      "item": "Project-wide owner assurance governance canonical closure",
+      "required_state": "CANONICAL_COMPLETE",
+      "observed_state": "CANONICAL_COMPLETE",
+      "merge_sha": "9a97948be386315c83afdf16540d2b7dc705e686",
+      "evidence": "https://github.com/rahemih/Eqcofe/pull/465#issuecomment-7477615564",
       "blocking": false
     }
   ],
@@ -132,11 +140,12 @@
     "artifact_bound_gates": [
       "REVIEW",
       "LOCK",
-      "SECURITY",
+      "INTERNAL_SECURITY",
+      "OWNER_RISK",
       "HUMAN"
     ],
     "trusted_github_transport_login": "rahemih",
-    "rule": "No approval inheritance. Independent security and exact-artifact Human Gate unless a separately governed policy explicitly applies."
+    "rule": "No approval inheritance. On the canonical project-wide owner-assurance policy, HIGH retains all technical checks and requires exact-artifact internal assessment, separate owner risk acceptance and a later separate owner Human Gate."
   },
   "pre_mutation_gates": {
     "graph_health": "RETIRED_AND_OUT_OF_SCOPE",

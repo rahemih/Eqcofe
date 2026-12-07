@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001",
+  "title": "Project-wide owner-accepted internal security assurance migration",
+  "description": "Owner-directed EQCOFE governance migration. Replace the independent human security-review prerequisite with internal assessment, exact-artifact owner risk acceptance and later separate Human Gate on all effective HIGH work. Activate only from protected base; retain CI, CodeQL, deterministic Review, Scope Lock, protected merge and postmerge. No application, workflow or branch-protection changes.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "GOVERNANCE",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "54e4748458eb9a9f3d526f36fcb32bb873cfe76a"
+  },
+  "scope": {
+    "read": [
+      "scripts/multi-agent/**",
+      "test/multi-agent/**",
+      "docs/14-multi-agent/**",
+      ".github/workflows/merge-policy.yml"
+    ],
+    "write": [
+      "docs/14-multi-agent/GOVERNANCE.md",
+      "docs/14-multi-agent/security-assurance-policy.json",
+      "scripts/multi-agent/merge-policy-controller.mjs",
+      "scripts/multi-agent/owner-internal-security-assurance.mjs",
+      "test/multi-agent/merge-policy-controller.test.mjs",
+      "test/multi-agent/owner-internal-security-assurance.test.mjs",
+      "docs/14-multi-agent/tasks/EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "package.json",
+      "pnpm-lock.yaml",
+      "docs/12-current-state/**"
+    ]
+  },
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001-01"
+  ],
+  "human_gate_required": true,
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  },
+  "token_budget": {
+    "expected_max": 25000,
+    "soft_alert": 45000,
+    "hard_cap": 85000
+  },
+  "max_repair_cycles": 3,
+  "task_risk_rules": [
+    {
+      "id": "PROJECT_SECURITY_POLICY_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "docs/14-multi-agent/GOVERNANCE.md",
+        "docs/14-multi-agent/security-assurance-policy.json",
+        "scripts/multi-agent/merge-policy-controller.mjs",
+        "scripts/multi-agent/owner-internal-security-assurance.mjs",
+        "test/multi-agent/merge-policy-controller.test.mjs",
+        "test/multi-agent/owner-internal-security-assurance.test.mjs",
+        "docs/14-multi-agent/tasks/EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "owner_internal_security_assurance": {
+    "mode": "OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE",
+    "governance_issue": "https://github.com/rahemih/Eqcofe/issues/399",
+    "risk_acknowledgement": "NO_INDEPENDENT_HUMAN_SECURITY_REVIEW"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Candidate-only activation marker cannot enable project-wide policy.",
+      "verification": "canonical_base_policy",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Effective HIGH tasks require internal assessment, separate owner-risk and later Human Gate without a reviewer or a legacy per-task opt-in after activation.",
+      "verification": "global_owner_assurance",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "Stale or forged evidence, missing provider checks, unresolved serious findings and missing protection or lock remain blocked.",
+      "verification": "fail_closed_regression",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "No workflow, branch protection, product or operating scope changes; migration uses exact owner evidence and protected transport.",
+      "verification": "exact_scope_and_transport",
+      "mandatory": true
+    }
+  ],
+  "evidence": {
+    "predecessor_scope_lock_release": "https://github.com/rahemih/Eqcofe/pull/464#issuecomment-7474374074",
+    "activation": "PROTECTED_BASE_ONLY",
+    "authorization": "OWNER_DIRECTION_2026_12_07_NOT_EXACT_ARTIFACT_APPROVAL"
+  }
+}
