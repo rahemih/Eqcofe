@@ -141,5 +141,9 @@
   "pre_mutation_gates": {
     "graph_health": "RETIRED_AND_OUT_OF_SCOPE",
     "human_gate": "REQUIRED_FOR_PROTECTED_MERGE"
+  },
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
   }
 }
