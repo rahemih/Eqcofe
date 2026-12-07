@@ -13,6 +13,7 @@
 | EQCOFE-DEPS-RUNTIME-PATCH-001 | Governed runtime patch dependency refresh replacing Dependabot PR #174 | HIGH | REQUIRED | `fe42b0122854fa08e34380928bed546271a8ac6e` | 18000/30000/60000 |
 | EQCOFE-DEPS-RUNTIME-PATCH-002 | Post-Step70 HIGH maintenance — runtime security dependency patches | HIGH | REQUIRED | `6d2d3a2470adb95fd7f19e185975088ba784b27d` | 18000/30000/60000 |
 | EQCOFE-FRONTEND-CONSTITUTION-DRAFT-001 | Refresh Frontend Constitution Draft after Step 58 canonical foundation | MEDIUM | NOT_REQUIRED | `d6ccf594acc3997c31d8c8ec4afd817249650a95` | 18000/28000/56000 |
+| EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001 | Project-wide owner-accepted internal security assurance migration | HIGH | REQUIRED | `54e4748458eb9a9f3d526f36fcb32bb873cfe76a` | 25000/45000/85000 |
 | EQCOFE-GRAPH-LAYER-RETIREMENT-001 | Retire Graph/Graphify from active EQCOFE project workflow | MEDIUM | NOT_REQUIRED | `901542c71138406226474381909649067f8869e8` | 22000/36000/72000 |
 | EQCOFE-MAINT-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance: exact owner-led security for maintenance PRs #440/#441/#442/#444 | HIGH | REQUIRED | `5f91657114f094a43725df621818bd91ee6c4270` | 16000/30000/62000 |
 | EQCOFE-MAINT-STEP62-INTERNAL-ASSURANCE-ALLOWLIST-001 | Post-Step70 HIGH governance — allow Step62-H internal security assurance for one exact test task | HIGH | REQUIRED | `1192d57fe0361910784843a0a75ee7cd0eccb187` | 16000/30000/62000 |
@@ -206,4 +207,4 @@
 | MA-V1-ACC-MEDIUM-001 | V1 Acceptance MEDIUM R2 — telemetry terminal-state conflict hardening | MEDIUM | NOT_REQUIRED | `9017e0f25e9571568ed9acf4ca3ca977ce9e78f0` | 15000/25000/50000 |
 | MA-V1-ACCEPTANCE-CLOSURE-V16-R2-001 | V1.6 Phase 3 canonical acceptance closure R2 | HIGH | REQUIRED | `d7d235f5f240b8bea44bc607afa812b2f5bb12d4` | 30000/50000/90000 |
 
-Task contracts indexed: **200**.
+Task contracts indexed: **201**.

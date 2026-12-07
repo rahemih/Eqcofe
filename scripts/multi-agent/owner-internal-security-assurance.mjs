@@ -1,11 +1,14 @@
 /**
  * An intentionally non-independent owner-accepted internal security evidence validator.
- * Used in the candidate Merge Policy Controller for a narrowly opted-in HIGH task.
+ * Used by the Merge Policy Controller for canonical project-wide HIGH assurance,
+ * with the previous allowlist retained for the isolated migration period.
  * Does not assert independent SECURITY PASS; requires governed activation.
  */
 export const ASSURANCE_MODE = 'OWNER_ACCEPTED_INTERNAL_SECURITY_ASSURANCE';
+export const OWNER_ASSURANCE_POLICY_PATH = 'docs/14-multi-agent/security-assurance-policy.json';
 const ISSUE = 'https://github.com/rahemih/Eqcofe/issues/399';
 const ALLOWED_TASKS = new Set([
+  'EQCOFE-GOV-PROJECT-WIDE-OWNER-ASSURANCE-001',
   'EQCOFE-STEP70-G-OWNER-INTERNAL-ASSURANCE-GOV-001',
   'EQCOFE-STEP70-G-OWNER-INTERNAL-ASSURANCE-ALLOWLIST-002',
   'EQCOFE-STEP70-G-INVOICE-WAREHOUSE-SCOPE-001',
@@ -34,15 +37,24 @@ function passCheck(runs, name, appId, head) {
     .sort((a,b) => Number(b.id || 0)-Number(a.id || 0));
   return eligible.length > 0 && eligible[0].status === 'completed' && eligible[0].conclusion === 'success';
 }
-export function evaluateInternalSecurityEvidence({contract, head_sha, artifact_hash, current, check_runs}) {
+export function parseCanonicalOwnerAssurancePolicy(content) {
+  const policy = JSON.parse(content);
+  if (!policy || Array.isArray(policy) || Object.keys(policy).length !== 3
+      || policy.schema_version !== 1 || policy.scope !== 'ALL_HIGH_EQCOFE_TASKS'
+      || policy.mode !== ASSURANCE_MODE) {
+    throw new Error('CANONICAL_OWNER_ASSURANCE_POLICY_INVALID');
+  }
+  return true;
+}
+export function evaluateInternalSecurityEvidence({contract, head_sha, artifact_hash, current, check_runs, project_wide = false, effective_risk}) {
   const blockers = [];
   const cfg = contract?.owner_internal_security_assurance;
   const task = contract?.task_id;
   const owner = contract?.authorized_human_approver?.github_login?.toLowerCase();
-  if (!ALLOWED_TASKS.has(task)) blockers.push('INTERNAL_TASK_NOT_ALLOWLISTED');
-  if (cfg?.mode !== ASSURANCE_MODE || cfg?.governance_issue !== ISSUE
-      || cfg?.risk_acknowledgement !== 'NO_INDEPENDENT_HUMAN_SECURITY_REVIEW') blockers.push('INTERNAL_CONTRACT_OPT_IN_MISSING');
-  if (contract?.risk !== 'HIGH' || contract?.risk_floor !== 'HIGH'
+  if (!project_wide && !ALLOWED_TASKS.has(task)) blockers.push('INTERNAL_TASK_NOT_ALLOWLISTED');
+  if (!project_wide && (cfg?.mode !== ASSURANCE_MODE || cfg?.governance_issue !== ISSUE
+      || cfg?.risk_acknowledgement !== 'NO_INDEPENDENT_HUMAN_SECURITY_REVIEW')) blockers.push('INTERNAL_CONTRACT_OPT_IN_MISSING');
+  if ((project_wide ? effective_risk !== 'HIGH' : contract?.risk !== 'HIGH' || contract?.risk_floor !== 'HIGH')
       || contract?.human_gate_required !== true || !owner) blockers.push('HIGH_RISK_HUMAN_GATE_NOT_PRESERVED');
   if (!/^[a-f0-9]{40}$/i.test(head_sha || '') || !/^[a-f0-9]{64}$/i.test(artifact_hash || '')) blockers.push('EXACT_ARTIFACT_INVALID');
   const assessment=current?.INTERNAL_SECURITY;
