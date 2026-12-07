@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-STEP71-B2-ADMIN-ORDERS-READ-001",
+  "title": "Step 71-B2 staff-only administrative order reads",
+  "description": "Four bounded read-only staff GET operations with explicit permission, safe projections, pagination and no executable order commands.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "BUILDER",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "e98f5da54222c52df2b9fa96b8926c4f7229b8cc"
+  },
+  "scope": {
+    "read": [
+      "src/modules/orders/**",
+      "src/platform/auth/**",
+      "database/migrations/**",
+      "contracts/http/**",
+      "docs/11-step-history/**",
+      "docs/13-product-design/**",
+      "test/**"
+    ],
+    "write": [
+      "src/modules/orders/orders.module.ts",
+      "src/modules/orders/application/admin-order-read.service.ts",
+      "src/modules/orders/presentation/admin-orders.controller.ts",
+      "database/migrations/0065_admin_orders_read.sql",
+      "contracts/http/openapi.yaml",
+      "src/generated/openapi.ts",
+      "test/step71-b2-admin-orders-read.spec.ts",
+      "docs/11-step-history/STEP-71-B2-ADMIN-ORDERS-READ.md",
+      "docs/14-multi-agent/tasks/EQCOFE-STEP71-B2-ADMIN-ORDERS-READ-001.json",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/**",
+      "scripts/**",
+      "src/platform/**",
+      "docs/13-product-design/**",
+      "package.json",
+      "pnpm-lock.yaml"
+    ]
+  },
+  "task_risk_rules": [
+    {
+      "id": "STAFF_ORDER_DATA_AUTHORITY_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "src/modules/orders/orders.module.ts",
+        "src/modules/orders/application/admin-order-read.service.ts",
+        "src/modules/orders/presentation/admin-orders.controller.ts",
+        "database/migrations/0065_admin_orders_read.sql",
+        "contracts/http/openapi.yaml",
+        "src/generated/openapi.ts",
+        "test/step71-b2-admin-orders-read.spec.ts",
+        "docs/11-step-history/STEP-71-B2-ADMIN-ORDERS-READ.md",
+        "docs/14-multi-agent/tasks/EQCOFE-STEP71-B2-ADMIN-ORDERS-READ-001.json",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md"
+      ]
+    }
+  ],
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-STEP71-B2-ADMIN-ORDERS-READ-001-01"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 32000,
+    "soft_alert": 54000,
+    "hard_cap": 95000
+  },
+  "max_repair_cycles": 3,
+  "dependencies": [
+    {
+      "item": "71-B1 canonical closure",
+      "required_state": "CANONICAL_COMPLETE",
+      "observed_state": "CANONICAL_COMPLETE",
+      "merge_sha": "e98f5da54222c52df2b9fa96b8926c4f7229b8cc",
+      "evidence": "https://github.com/rahemih/Eqcofe/pull/466#issuecomment-7483301592",
+      "blocking": false
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Staff plus orders.view; no customer, guest or ungranted staff access.",
+      "verification": "staff_rbac",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Four GET operations with UUIDs, bounded list and timeline, and minimal DTO.",
+      "verification": "http_contract",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "No order commands, no contacted recipients, no sensitive order payload.",
+      "verification": "data_minimization",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "Exact technical and separate owner assurance gates; 71-B3 remains separate.",
+      "verification": "canonical_transport",
+      "mandatory": true
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "artifact_bound_gates": [
+      "REVIEW",
+      "LOCK",
+      "INTERNAL_SECURITY",
+      "OWNER_RISK",
+      "HUMAN"
+    ],
+    "trusted_github_transport_login": "rahemih",
+    "rule": "Fresh evidence and separate owner decisions for this exact artifact."
+  },
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  }
+}
