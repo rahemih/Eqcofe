@@ -1,0 +1,146 @@
+{
+  "schema_version": "2.2",
+  "task_id": "EQCOFE-STEP71-B2-STEP56-EVIDENCE-RECONCILIATION-001",
+  "title": "Step 71-B2 prerequisite: Step 56 historical evidence reconciliation",
+  "description": "HIGH verifier-only prerequisite: preserve the historical design gate and independently verify the exact non-mutating Admin Orders read boundary.",
+  "risk": "HIGH",
+  "risk_floor": "HIGH",
+  "owner": "PRODUCT_DESIGN",
+  "canonical": {
+    "repository": "rahemih/Eqcofe",
+    "branch": "main",
+    "base_sha": "e98f5da54222c52df2b9fa96b8926c4f7229b8cc"
+  },
+  "scope": {
+    "read": [
+      "docs/13-product-design/**",
+      "docs/14-multi-agent/**",
+      "contracts/http/**",
+      "src/**",
+      "database/migrations/**",
+      "scripts/**",
+      "test/design-system/**"
+    ],
+    "write": [
+      "docs/11-step-history/STEP-71-B2-STEP56-EVIDENCE-RECONCILIATION.md",
+      "docs/14-multi-agent/generated/TASK-CATALOG.md",
+      "docs/14-multi-agent/tasks/EQCOFE-STEP71-B2-STEP56-EVIDENCE-RECONCILIATION-001.json",
+      "scripts/step56-admin-sources.mjs",
+      "scripts/step56-historical-sources.mjs",
+      "scripts/step56-orders-read-evidence.json",
+      "scripts/validate-step56-admin-foundation.mjs",
+      "scripts/validate-step56-commerce-operations.mjs",
+      "scripts/validate-step56-customers-growth.mjs",
+      "scripts/validate-step56-management-security.mjs",
+      "scripts/validate-step56-pricing-inventory.mjs",
+      "test/design-system/step56-order-read-evidence.spec.ts"
+    ],
+    "forbidden": [
+      ".github/**",
+      "apps/**",
+      "src/**",
+      "database/**",
+      "contracts/**",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "docs/12-current-state/**",
+      "docs/13-product-design/**"
+    ]
+  },
+  "task_risk_rules": [
+    {
+      "id": "STEP71_B2_STEP56_EVIDENCE_HIGH",
+      "risk": "HIGH",
+      "paths": [
+        "docs/11-step-history/STEP-71-B2-STEP56-EVIDENCE-RECONCILIATION.md",
+        "docs/14-multi-agent/generated/TASK-CATALOG.md",
+        "docs/14-multi-agent/tasks/EQCOFE-STEP71-B2-STEP56-EVIDENCE-RECONCILIATION-001.json",
+        "scripts/step56-admin-sources.mjs",
+        "scripts/step56-historical-sources.mjs",
+        "scripts/step56-orders-read-evidence.json",
+        "scripts/validate-step56-admin-foundation.mjs",
+        "scripts/validate-step56-commerce-operations.mjs",
+        "scripts/validate-step56-customers-growth.mjs",
+        "scripts/validate-step56-management-security.mjs",
+        "scripts/validate-step56-pricing-inventory.mjs",
+        "test/design-system/step56-order-read-evidence.spec.ts"
+      ]
+    }
+  ],
+  "requested_lock_ids": [
+    "LOCK-EQCOFE-STEP71-B2-STEP56-EVIDENCE-RECONCILIATION-001-01"
+  ],
+  "human_gate_required": true,
+  "token_budget": {
+    "expected_max": 24000,
+    "soft_alert": 44000,
+    "hard_cap": 85000
+  },
+  "max_repair_cycles": 3,
+  "dependencies": [
+    {
+      "item": "Step71-B1 exact terminal closure",
+      "required_state": "CANONICAL_COMPLETE",
+      "observed_state": "CANONICAL_COMPLETE",
+      "merge_sha": "e98f5da54222c52df2b9fa96b8926c4f7229b8cc",
+      "evidence": "https://github.com/rahemih/Eqcofe/pull/466#issuecomment-7483301592",
+      "blocking": false
+    }
+  ],
+  "evidence": {
+    "linear_issue": "HOS-75",
+    "runtime_mutation": false,
+    "historical_baseline": "e98f5da54222c52df2b9fa96b8926c4f7229b8cc",
+    "runtime_candidate": "c60fbc9ccdea5fe16c0917df9036fa1b0b90535a",
+    "candidate_pr": 467,
+    "verified_read_count": 4,
+    "unavailable_write_count": 3
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "description": "Preserve exact historical Step 56 and Step 57 obligations and generated artifacts on the canonical baseline and staged candidate.",
+      "verification": "design_validate_both_states",
+      "mandatory": true
+    },
+    {
+      "id": "AC-002",
+      "description": "Accept only the byte-bound five-input transition; detect partial and tampered evidence.",
+      "verification": "evidence_boundary_tests",
+      "mandatory": true
+    },
+    {
+      "id": "AC-003",
+      "description": "Validate four staff-only orders.view GETs and no changed unrelated operation or newly enabled staff order mutation.",
+      "verification": "live_authority_tests",
+      "mandatory": true
+    },
+    {
+      "id": "AC-004",
+      "description": "Apply exact-artifact HIGH governance and all canonical checks before any protected merge.",
+      "verification": "canonical_transport",
+      "mandatory": true
+    }
+  ],
+  "external_gate_evidence": {
+    "protocol": "EQCOFE_GATE_V1",
+    "artifact_bound_gates": [
+      "REVIEW",
+      "LOCK",
+      "INTERNAL_SECURITY",
+      "OWNER_RISK",
+      "HUMAN"
+    ],
+    "trusted_github_transport_login": "rahemih",
+    "rule": "No approval inheritance. On the canonical project-wide owner-assurance policy, HIGH retains all technical checks and requires exact-artifact internal assessment, separate owner risk acceptance and a later separate owner Human Gate."
+  },
+  "pre_mutation_gates": {
+    "graph_health": "RETIRED_AND_OUT_OF_SCOPE",
+    "human_gate": "REQUIRED_FOR_PROTECTED_MERGE"
+  },
+  "authorized_human_approver": {
+    "role": "PROJECT_OWNER",
+    "github_login": "rahemih"
+  }
+}

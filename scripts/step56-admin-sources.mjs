@@ -1,17 +1,17 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import * as fs from 'node:fs';
 import { parse } from 'yaml';
 import ts from 'typescript';
 
-export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-export function filesUnder(dir) {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? filesUnder(`${dir}/${e.name}`) : [`${dir}/${e.name}`]).sort();
+export const readJson = (path) => JSON.parse(fs.readFileSync(path, 'utf8'));
+export function filesUnder(dir, io = fs) {
+  return io.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? filesUnder(`${dir}/${e.name}`, io) : [`${dir}/${e.name}`]).sort();
 }
-export function openapiOperations() {
+export function openapiOperations(io = fs) {
   const result = [];
   const seen = new Set();
-  for (const file of readdirSync('contracts/http').filter((f) => /^openapi(?:-.+)?\.yaml$/.test(f)).sort()) {
+  for (const file of io.readdirSync('contracts/http').filter((f) => /^openapi(?:-.+)?\.yaml$/.test(f)).sort()) {
     const source = `contracts/http/${file}`;
-    const doc = parse(readFileSync(source, 'utf8'));
+    const doc = parse(io.readFileSync(source, 'utf8'));
     for (const [path, item] of Object.entries(doc.paths ?? {})) {
       if (seen.has(path)) throw new Error(`Duplicate OpenAPI path ${path}`);
       seen.add(path);
@@ -27,10 +27,10 @@ const decorators = (node) => new Map((ts.canHaveDecorators(node) ? ts.getDecorat
   const e = d.expression;
   return ts.isCallExpression(e) ? [e.expression.getText(), e.arguments.map((a) => ts.isStringLiteral(a) ? a.text : a.getText())] : [e.getText(), []];
 }));
-export function runtimeRoutes() {
+export function runtimeRoutes(io = fs) {
   const routes = [];
-  for (const source of filesUnder('src').filter((f) => f.endsWith('.controller.ts'))) {
-    const tree = ts.createSourceFile(source, readFileSync(source, 'utf8'), ts.ScriptTarget.Latest, true);
+  for (const source of filesUnder('src', io).filter((f) => f.endsWith('.controller.ts'))) {
+    const tree = ts.createSourceFile(source, io.readFileSync(source, 'utf8'), ts.ScriptTarget.Latest, true);
     for (const cls of tree.statements.filter(ts.isClassDeclaration)) {
       const cd = decorators(cls);
       if (!cd.has('Controller')) continue;
@@ -48,11 +48,11 @@ export function runtimeRoutes() {
 }
 
 export const routeShape = (key) => key.replace(/\{[^}]+\}/g, '{}');
-export function adminEvidence() {
-  const operations = openapiOperations().filter((o) => o.path.startsWith('/admin/'));
-  const runtime = runtimeRoutes().filter((r) => r.path.startsWith('/admin/'));
+export function adminEvidence(io = fs) {
+  const operations = openapiOperations(io).filter((o) => o.path.startsWith('/admin/'));
+  const runtime = runtimeRoutes(io).filter((r) => r.path.startsWith('/admin/'));
   const supplementalSource = 'contracts/http/step49-pos-a9.yaml';
-  const supplemental = parse(readFileSync(supplementalSource, 'utf8')).paths;
+  const supplemental = parse(io.readFileSync(supplementalSource, 'utf8')).paths;
   const evidence = operations.map((o) => ({ key: o.key, openapi: { source: o.source, operationId: o.operationId, security: o.security, extensions: o.extensions }, runtime: runtime.find((r) => routeShape(r.key) === routeShape(o.key)) ?? null }));
   for (const r of runtime) {
     if (evidence.some((e) => e.runtime?.key === r.key)) continue;

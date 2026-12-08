@@ -1,4 +1,6 @@
-import {readFileSync,readdirSync} from 'node:fs';import {createHash} from 'node:crypto';import {pathToFileURL} from 'node:url';
+import { historicalSources } from './step56-historical-sources.mjs';
+import {createHash} from 'node:crypto';import {pathToFileURL} from 'node:url';
+const { readFileSync, readdirSync } = historicalSources;
 const read=p=>JSON.parse(readFileSync(p,'utf8'));const a=read('docs/13-product-design/step56-admin-ux-contract.json');const b=read('docs/13-product-design/step56-admin-shell-wireframes.json');const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
 const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(p+'/'+x.name):[p+'/'+x.name]);
 const invariants={"money": "INTEGER_TOMAN", "noWallet": true, "noBrown": true, "refundRetryFrom": ["failed"], "refundReconcileFrom": ["processing", "unknown"], "refundCancelFrom": ["requested", "approved", "failed"], "refundApproval": "CREATOR_MUST_DIFFER", "providerLeaseSeconds": 120, "paymentListDefault": 50, "refundListDefault": 100, "paymentRefundListMax": 200, "shipmentCancelFrom": ["draft", "ready"], "shipmentHandoverFrom": ["ready"], "afterSalesRefund": "REQUEST_NOT_PAID", "replacement": "REQUEST_NOT_SHIPPED", "returnResolveFrom": ["inspecting"], "returnResolutionCoverage": "ALL_ITEMS_EXACTLY_ONCE", "warrantyResolveFrom": ["received", "repairing"], "warrantyCloseFrom": ["resolved"], "posRecoveryMax": 5, "blockedOperationCount": 7, "supportedOperationCount": 59};
