@@ -1707,6 +1707,103 @@ components:
       required:
       - quote_id
       - reservation_id
+    StaffOrderReadSummary:
+      type: object
+      additionalProperties: false
+      required: [id, order_number, order_status, payment_status, grand_total_toman, created_at, updated_at]
+      properties:
+        id: { $ref: '#/components/schemas/EntityId' }
+        order_number: { type: string }
+        order_status: { type: string, enum: [draft, pending_confirmation, confirmed, cancelled, expired, completed] }
+        payment_status: { type: string, enum: [unpaid, pending, paid, partially_refunded, refund_required, refunded] }
+        grand_total_toman: { $ref: '#/components/schemas/MoneyToman' }
+        created_at: { $ref: '#/components/schemas/Timestamp' }
+        updated_at: { $ref: '#/components/schemas/Timestamp' }
+    StaffOrderReadDetail:
+      type: object
+      additionalProperties: false
+      required: [id, order_number, order_status, payment_status, grand_total_toman, created_at, updated_at, subtotal_toman, discount_total_toman, shipping_charge_toman, tax_total_toman]
+      properties:
+        id: { $ref: '#/components/schemas/EntityId' }
+        order_number: { type: string }
+        order_status: { type: string, enum: [draft, pending_confirmation, confirmed, cancelled, expired, completed] }
+        payment_status: { type: string, enum: [unpaid, pending, paid, partially_refunded, refund_required, refunded] }
+        grand_total_toman: { $ref: '#/components/schemas/MoneyToman' }
+        created_at: { $ref: '#/components/schemas/Timestamp' }
+        updated_at: { $ref: '#/components/schemas/Timestamp' }
+        subtotal_toman: { $ref: '#/components/schemas/MoneyToman' }
+        discount_total_toman: { $ref: '#/components/schemas/MoneyToman' }
+        shipping_charge_toman: { $ref: '#/components/schemas/MoneyToman' }
+        tax_total_toman: { $ref: '#/components/schemas/MoneyToman' }
+    StaffOrderReadHistoryEntry:
+      type: object
+      additionalProperties: false
+      required: [id, from_status, to_status, created_at]
+      properties:
+        id: { $ref: '#/components/schemas/EntityId' }
+        from_status: { type: [string, 'null'] }
+        to_status: { type: string }
+        created_at: { $ref: '#/components/schemas/Timestamp' }
+    StaffOrderReadActions:
+      type: object
+      additionalProperties: false
+      required: [id, order_status, allowed_actions, reason]
+      properties:
+        id: { $ref: '#/components/schemas/EntityId' }
+        order_status: { type: string, enum: [draft, pending_confirmation, confirmed, cancelled, expired, completed] }
+        allowed_actions:
+          type: array
+          items: false
+          maxItems: 0
+        reason: { type: string, const: STAFF_ORDER_COMMANDS_UNAVAILABLE }
+    StaffOrderReadListResponse:
+      type: object
+      additionalProperties: false
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, const: true }
+        meta: { $ref: '#/components/schemas/SuccessMeta' }
+        data:
+          type: object
+          additionalProperties: false
+          required: [items]
+          properties:
+            items:
+              type: array
+              maxItems: 100
+              items: { $ref: '#/components/schemas/StaffOrderReadSummary' }
+    StaffOrderReadDetailResponse:
+      type: object
+      additionalProperties: false
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, const: true }
+        meta: { $ref: '#/components/schemas/SuccessMeta' }
+        data: { $ref: '#/components/schemas/StaffOrderReadDetail' }
+    StaffOrderReadTimelineResponse:
+      type: object
+      additionalProperties: false
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, const: true }
+        meta: { $ref: '#/components/schemas/SuccessMeta' }
+        data:
+          type: object
+          additionalProperties: false
+          required: [items]
+          properties:
+            items:
+              type: array
+              maxItems: 100
+              items: { $ref: '#/components/schemas/StaffOrderReadHistoryEntry' }
+    StaffOrderReadActionsResponse:
+      type: object
+      additionalProperties: false
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, const: true }
+        meta: { $ref: '#/components/schemas/SuccessMeta' }
+        data: { $ref: '#/components/schemas/StaffOrderReadActions' }
     OrderSummary:
       type: object
       additionalProperties: false
@@ -10376,11 +10473,27 @@ paths:
       - adminSession: []
       operationId: adminListOrders
       parameters:
-      - $ref: '#/components/parameters/Cursor'
+      - name: cursor
+        in: query
+        required: false
+        description: Use the next_cursor returned from this same collection.
+        schema:
+          type: string
+          format: uuid
       - $ref: '#/components/parameters/Limit'
       responses:
         '200':
-          description: سفارش‌ها
+          description: نمای فقط‌خواندنی سفارش برای کارکنان مجاز
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOrderReadListResponse'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+      x-eqcofe:
+        domain: orders
+        permission: orders.view
   /admin/orders/{id}/cancel:
     post:
       tags:
@@ -14620,10 +14733,9 @@ paths:
     get:
       tags:
       - Admin Orders
+      security:
+      - adminSession: []
       operationId: getAdminOrdersId
-      responses:
-        '200':
-          description: عملیات موفق
       parameters:
       - name: id
         in: path
@@ -14631,16 +14743,27 @@ paths:
         schema:
           type: string
           format: uuid
-      security:
-      - adminSession: []
+      responses:
+        '200':
+          description: نمای فقط‌خواندنی سفارش برای کارکنان مجاز
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOrderReadDetailResponse'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+      x-eqcofe:
+        domain: orders
+        permission: orders.view
   /admin/orders/{id}/timeline:
     get:
       tags:
       - Admin Orders
+      security:
+      - adminSession: []
       operationId: getAdminOrdersIdTimeline
-      responses:
-        '200':
-          description: عملیات موفق
       parameters:
       - name: id
         in: path
@@ -14648,16 +14771,35 @@ paths:
         schema:
           type: string
           format: uuid
-      security:
-      - adminSession: []
+      - name: cursor
+        in: query
+        required: false
+        description: Use the next_cursor returned from this same collection.
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: نمای فقط‌خواندنی سفارش برای کارکنان مجاز
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOrderReadTimelineResponse'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+      x-eqcofe:
+        domain: orders
+        permission: orders.view
   /admin/orders/{id}/allowed-actions:
     get:
       tags:
       - Admin Orders
+      security:
+      - adminSession: []
       operationId: getAdminOrdersIdAllowedActions
-      responses:
-        '200':
-          description: عملیات موفق
       parameters:
       - name: id
         in: path
@@ -14665,8 +14807,20 @@ paths:
         schema:
           type: string
           format: uuid
-      security:
-      - adminSession: []
+      responses:
+        '200':
+          description: نمای فقط‌خواندنی سفارش برای کارکنان مجاز
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffOrderReadActionsResponse'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+      x-eqcofe:
+        domain: orders
+        permission: orders.view
   /admin/orders/{id}/confirm:
     post:
       tags:
