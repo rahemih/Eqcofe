@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "baseline": "e98f5da54222c52df2b9fa96b8926c4f7229b8cc",
+  "candidateEvidence": "c60fbc9ccdea5fe16c0917df9036fa1b0b90535a",
+  "files": {
+    "contracts/http/openapi.yaml": {
+      "historical": "31c4cb526085d6aeed862bb93c61ed3a2c1e20230251337ca60fcf4499e97d67",
+      "live": "6e4c0ca7cd0c01fc0774c206b543a27cbecfcefe155a556d64afcad5d3000bab",
+      "restore": [
+        [
+          1709,
+          1806,
+          ""
+        ],
+        [
+          10475,
+          10482,
+          "      - $ref: '#/components/parameters/Cursor'\n"
+        ],
+        [
+          10485,
+          10496,
+          "          description: سفارش‌ها\n"
+        ],
+        [
+          14735,
+          14737,
+          ""
+        ],
+        [
+          14738,
+          14738,
+          "      responses:\n        '200':\n          description: عملیات موفق\n"
+        ],
+        [
+          14745,
+          14759,
+          "      security:\n      - adminSession: []\n"
+        ],
+        [
+          14763,
+          14765,
+          ""
+        ],
+        [
+          14766,
+          14766,
+          "      responses:\n        '200':\n          description: عملیات موفق\n"
+        ],
+        [
+          14773,
+          14795,
+          "      security:\n      - adminSession: []\n"
+        ],
+        [
+          14799,
+          14801,
+          ""
+        ],
+        [
+          14802,
+          14802,
+          "      responses:\n        '200':\n          description: عملیات موفق\n"
+        ],
+        [
+          14809,
+          14823,
+          "      security:\n      - adminSession: []\n"
+        ]
+      ]
+    },
+    "database/migrations/0065_admin_orders_read.sql": {
+      "historical": null,
+      "live": "5b8798b7c3599db279816d0cfcda33133d8a5f63c6d9bc81f6e9f3fc922374f1",
+      "restore": []
+    },
+    "src/modules/orders/application/admin-order-read.service.ts": {
+      "historical": null,
+      "live": "c22cc4031dd6c57a73f78c60401eaca1a4ac5ccc8a6ec80e7d561922c7506468",
+      "restore": []
+    },
+    "src/modules/orders/orders.module.ts": {
+      "historical": "89a131c5ef30280d31b8982d6e4cced9a9fad951180d1c81c2daadd8f93341b1",
+      "live": "53c3871f3c4e30b1dffb7b782878d12ea1c13f56671c079513a6124aeb8823a1",
+      "restore": [
+        [
+          0,
+          3,
+          "import { forwardRef,Module } from '@nestjs/common';import { ORDER_PURCHASE_HISTORY_PORT } from './application/ports/order-purchase-history.port';import { OrderPurchaseHistoryService } from './application/ports/order-purchase-history.service';import { ORDER_NOTIFICATION_CONTEXT_PORT } from './application/ports/order-notification-context.port';import { OrderNotificationContextService } from './application/ports/order-notification-context.service';import { ORDER_CUSTOMER_READ_PORT } from './application/ports/order-customer-read.port';import { OrderCustomerReadService } from './application/ports/order-customer-read.service';import { ORDER_FINANCE_PORT } from './application/ports/order-finance.port';import { OrderFinanceService } from './application/ports/order-finance.service';import { ORDER_AFTER_SALES_PORT } from './application/ports/order-after-sales.port';import { OrderAfterSalesService } from './application/ports/order-after-sales.service';import { ORDER_WARRANTY_PORT } from './application/ports/order-warranty.port';import { OrderWarrantyService } from './application/ports/order-warranty.service';import { ORDER_RETURNS_PORT } from './application/ports/order-returns.port';import { OrderReturnsService } from './application/ports/order-returns.service';import { ORDER_FULFILLMENT_PORT } from './application/ports/order-fulfillment.port';import { OrderFulfillmentService } from './application/ports/order-fulfillment.service';import { OrderPaymentService } from './application/ports/order-payment.service';import { ORDER_PAYMENT_PORT } from './application/ports/order-payment.port';import { CartModule } from '../cart/cart.module';import { InventoryModule } from '../inventory/inventory.module';import { ConfigurationModule } from '../configuration/configuration.module';import { OrderService } from './application/order.service';import { OrdersController } from './presentation/orders.controller';@Module({imports:[InventoryModule,forwardRef(()=>CartModule),ConfigurationModule],controllers:[OrdersController],providers:[OrderPurchaseHistoryService,OrderNotificationContextService,OrderService,OrderCustomerReadService,OrderPaymentService,OrderFulfillmentService,OrderReturnsService,OrderWarrantyService,OrderAfterSalesService,OrderFinanceService,{provide:ORDER_PURCHASE_HISTORY_PORT,useExisting:OrderPurchaseHistoryService},{provide:ORDER_PAYMENT_PORT,useExisting:OrderPaymentService},{provide:ORDER_FULFILLMENT_PORT,useExisting:OrderFulfillmentService},{provide:ORDER_RETURNS_PORT,useExisting:OrderReturnsService},{provide:ORDER_WARRANTY_PORT,useExisting:OrderWarrantyService},{provide:ORDER_AFTER_SALES_PORT,useExisting:OrderAfterSalesService},{provide:ORDER_FINANCE_PORT,useExisting:OrderFinanceService},{provide:ORDER_CUSTOMER_READ_PORT,useExisting:OrderCustomerReadService},{provide:ORDER_NOTIFICATION_CONTEXT_PORT,useExisting:OrderNotificationContextService}],exports:[OrderService,ORDER_PURCHASE_HISTORY_PORT,ORDER_CUSTOMER_READ_PORT,ORDER_PAYMENT_PORT,ORDER_FULFILLMENT_PORT,ORDER_RETURNS_PORT,ORDER_WARRANTY_PORT,ORDER_AFTER_SALES_PORT,ORDER_FINANCE_PORT,ORDER_NOTIFICATION_CONTEXT_PORT]})export class OrdersModule{}\n"
+        ]
+      ]
+    },
+    "src/modules/orders/presentation/admin-orders.controller.ts": {
+      "historical": null,
+      "live": "65ef809cc84e1f7fa0c152d9ac315026de8535930967e53e2bdc0442f5b6681b",
+      "restore": []
+    }
+  }
+}

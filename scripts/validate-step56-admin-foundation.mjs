@@ -1,18 +1,19 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { historicalSources } from './step56-historical-sources.mjs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { adminEvidence, filesUnder, readJson } from './step56-admin-sources.mjs';
 
+const { readFileSync, existsSync } = historicalSources;
 const path = 'docs/13-product-design/step56-admin-ux-contract.json';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sorted = (a) => [...new Set(a)].sort();
-const sourceEvidence = adminEvidence();
+const sourceEvidence = adminEvidence(historicalSources);
 const s53 = readJson('docs/13-product-design/step53-experience-contract.json');
 const s54 = readJson('docs/13-product-design/step54-design-system-contract.json');
-const migrationSources = filesUnder('database/migrations').filter((p) => p.endsWith('.sql')).map((path) => ({ path, text: readFileSync(path, 'utf8') }));
+const migrationSources = filesUnder('database/migrations', historicalSources).filter((p) => p.endsWith('.sql')).map((path) => ({ path, text: readFileSync(path, 'utf8') }));
 const baseline = '8e7eb050785fb7d284e33398045372162998e33d';
 const statePaths = ['docs/12-current-state/MASTER-ROADMAP.md', 'docs/12-current-state/CURRENT-STATE.md', 'docs/12-current-state/CHAT-HANDOFF.md'];
-const requiredSourcePaths = sorted([...statePaths, 'docs/01-product-vision/EQCOFE-PRODUCT-VISION.md', 'docs/02-business-rules/EQCOFE-BUSINESS-RULES.md', ...filesUnder('docs/13-product-design').filter((f) => /STEP-5[345]|step5[345].*json$|generated\//.test(f) && !f.includes('step55-wireframes/')), ...filesUnder('docs/11-step-history').filter((f) => /STEP-5[345]/.test(f)), ...filesUnder('contracts/http'), ...filesUnder('src/platform/auth'), ...filesUnder('src/modules').filter((f) => f.endsWith('.module.ts') || f.endsWith('.controller.ts')), 'src/modules/admin/application/rbac.service.ts', 'src/modules/admin/infrastructure/rbac.repository.ts', 'src/modules/identity/infrastructure/session-actor-resolver.ts', 'scripts/validate-openapi.mjs', '.github/workflows/ci.yml', ...migrationSources.filter((m) => sourceEvidence.some((e) => (e.runtime?.permissions ?? (e.openapi?.extensions.permission ? [e.openapi.extensions.permission] : [])).some((p) => m.text.includes(`'${p}'`)))).map((m) => m.path)]);
+const requiredSourcePaths = sorted([...statePaths, 'docs/01-product-vision/EQCOFE-PRODUCT-VISION.md', 'docs/02-business-rules/EQCOFE-BUSINESS-RULES.md', ...filesUnder('docs/13-product-design', historicalSources).filter((f) => /STEP-5[345]|step5[345].*json$|generated\//.test(f) && !f.includes('step55-wireframes/')), ...filesUnder('docs/11-step-history', historicalSources).filter((f) => /STEP-5[345]/.test(f)), ...filesUnder('contracts/http', historicalSources), ...filesUnder('src/platform/auth', historicalSources), ...filesUnder('src/modules', historicalSources).filter((f) => f.endsWith('.module.ts') || f.endsWith('.controller.ts')), 'src/modules/admin/application/rbac.service.ts', 'src/modules/admin/infrastructure/rbac.repository.ts', 'src/modules/identity/infrastructure/session-actor-resolver.ts', 'scripts/validate-openapi.mjs', '.github/workflows/ci.yml', ...migrationSources.filter((m) => sourceEvidence.some((e) => (e.runtime?.permissions ?? (e.openapi?.extensions.permission ? [e.openapi.extensions.permission] : [])).some((p) => m.text.includes(`'${p}'`)))).map((m) => m.path)]);
 export function validateContract(c) {
   const errors = [];
   const check = (ok, message) => { if (!ok) errors.push(message); };

@@ -1,6 +1,7 @@
-import {readFileSync,readdirSync} from 'node:fs';
+import { historicalSources } from './step56-historical-sources.mjs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+const { readFileSync, readdirSync } = historicalSources;
 const read=p=>JSON.parse(readFileSync(p,'utf8'));const a=read('docs/13-product-design/step56-admin-ux-contract.json');const b=read('docs/13-product-design/step56-admin-shell-wireframes.json');
 const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
 const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(p+'/'+x.name):[p+'/'+x.name]);
