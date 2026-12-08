@@ -163,6 +163,7 @@
 | EQCOFE-STEP70-J-CLOSURE-001 | Step70-J final canonical verification, documentation reconciliation and Step71 handoff gate | MEDIUM | NOT_REQUIRED | `0145aa4c89df7766950c2967d9a12301abfc741f` | 38000/65000/94000 |
 | EQCOFE-STEP71-A-COMMERCE-ADMIN-HANDOFF-001 | Step 71-A Commerce administration canonical handoff and scope freeze | MEDIUM | NOT_REQUIRED | `a6933d5476ff4018987d71ddbaa79041a7244f52` | 30000/50000/92000 |
 | EQCOFE-STEP71-B1-COMMERCE-CONTRACT-AUTHORITY-001 | Step 71-B1 Commerce contract authority audit | HIGH | REQUIRED | `9a97948be386315c83afdf16540d2b7dc705e686` | 24000/44000/85000 |
+| EQCOFE-STEP71-B2-ADMIN-ORDERS-READ-001 | Step 71-B2 staff-only administrative order reads | HIGH | REQUIRED | `2789c9078f5626d544ec067b083369b52536420b` | 32000/54000/95000 |
 | EQCOFE-STEP71-B2-STEP56-EVIDENCE-RECONCILIATION-001 | Step 71-B2 prerequisite: Step 56 historical evidence reconciliation | HIGH | REQUIRED | `e98f5da54222c52df2b9fa96b8926c4f7229b8cc` | 24000/44000/85000 |
 | MA-AGENT-A0-ORCHESTRATOR-001 | A0 — Orchestrator / Engineering Manager Prompt | LOW | NOT_REQUIRED | `f7919991e619d416360e74a542741ef21c70f732` | 10000/16000/32000 |
 | MA-AGENT-A1-SPEC-001 | A1 — Specification & Research Prompt | LOW | NOT_REQUIRED | `120898df57138b301560e7d9b9f1b3f5da03e982` | 10000/16000/32000 |
@@ -209,4 +210,4 @@
 | MA-V1-ACC-MEDIUM-001 | V1 Acceptance MEDIUM R2 — telemetry terminal-state conflict hardening | MEDIUM | NOT_REQUIRED | `9017e0f25e9571568ed9acf4ca3ca977ce9e78f0` | 15000/25000/50000 |
 | MA-V1-ACCEPTANCE-CLOSURE-V16-R2-001 | V1.6 Phase 3 canonical acceptance closure R2 | HIGH | REQUIRED | `d7d235f5f240b8bea44bc607afa812b2f5bb12d4` | 30000/50000/90000 |
 
-Task contracts indexed: **203**.
+Task contracts indexed: **204**.

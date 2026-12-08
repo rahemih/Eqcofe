@@ -9146,6 +9146,74 @@ export interface components {
             quote_id: components["schemas"]["EntityId"];
             reservation_id: components["schemas"]["EntityId"];
         };
+        StaffOrderReadSummary: {
+            id: components["schemas"]["EntityId"];
+            order_number: string;
+            /** @enum {string} */
+            order_status: "draft" | "pending_confirmation" | "confirmed" | "cancelled" | "expired" | "completed";
+            /** @enum {string} */
+            payment_status: "unpaid" | "pending" | "paid" | "partially_refunded" | "refund_required" | "refunded";
+            grand_total_toman: components["schemas"]["MoneyToman"];
+            created_at: components["schemas"]["Timestamp"];
+            updated_at: components["schemas"]["Timestamp"];
+        };
+        StaffOrderReadDetail: {
+            id: components["schemas"]["EntityId"];
+            order_number: string;
+            /** @enum {string} */
+            order_status: "draft" | "pending_confirmation" | "confirmed" | "cancelled" | "expired" | "completed";
+            /** @enum {string} */
+            payment_status: "unpaid" | "pending" | "paid" | "partially_refunded" | "refund_required" | "refunded";
+            grand_total_toman: components["schemas"]["MoneyToman"];
+            created_at: components["schemas"]["Timestamp"];
+            updated_at: components["schemas"]["Timestamp"];
+            subtotal_toman: components["schemas"]["MoneyToman"];
+            discount_total_toman: components["schemas"]["MoneyToman"];
+            shipping_charge_toman: components["schemas"]["MoneyToman"];
+            tax_total_toman: components["schemas"]["MoneyToman"];
+        };
+        StaffOrderReadHistoryEntry: {
+            id: components["schemas"]["EntityId"];
+            from_status: string | null;
+            to_status: string;
+            created_at: components["schemas"]["Timestamp"];
+        };
+        StaffOrderReadActions: {
+            id: components["schemas"]["EntityId"];
+            /** @enum {string} */
+            order_status: "draft" | "pending_confirmation" | "confirmed" | "cancelled" | "expired" | "completed";
+            allowed_actions: unknown[];
+            /** @constant */
+            reason: "STAFF_ORDER_COMMANDS_UNAVAILABLE";
+        };
+        StaffOrderReadListResponse: {
+            /** @constant */
+            success: true;
+            meta: components["schemas"]["SuccessMeta"];
+            data: {
+                items: components["schemas"]["StaffOrderReadSummary"][];
+            };
+        };
+        StaffOrderReadDetailResponse: {
+            /** @constant */
+            success: true;
+            meta: components["schemas"]["SuccessMeta"];
+            data: components["schemas"]["StaffOrderReadDetail"];
+        };
+        StaffOrderReadTimelineResponse: {
+            /** @constant */
+            success: true;
+            meta: components["schemas"]["SuccessMeta"];
+            data: {
+                items: components["schemas"]["StaffOrderReadHistoryEntry"][];
+            };
+        };
+        StaffOrderReadActionsResponse: {
+            /** @constant */
+            success: true;
+            meta: components["schemas"]["SuccessMeta"];
+            data: components["schemas"]["StaffOrderReadActions"];
+        };
         OrderSummary: {
             order_id: components["schemas"]["EntityId"];
             order_number: string;
@@ -12853,7 +12921,8 @@ export interface operations {
     adminListOrders: {
         parameters: {
             query?: {
-                cursor?: components["parameters"]["Cursor"];
+                /** @description Use the next_cursor returned from this same collection. */
+                cursor?: string;
                 limit?: components["parameters"]["Limit"];
             };
             header?: never;
@@ -12862,13 +12931,18 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description سفارش‌ها */
+            /** @description نمای فقط‌خواندنی سفارش برای کارکنان مجاز */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["StaffOrderReadListResponse"];
+                };
             };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
         };
     };
     adminCancelOrder: {
@@ -17251,18 +17325,28 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description عملیات موفق */
+            /** @description نمای فقط‌خواندنی سفارش برای کارکنان مجاز */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["StaffOrderReadDetailResponse"];
+                };
             };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getAdminOrdersIdTimeline: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Use the next_cursor returned from this same collection. */
+                cursor?: string;
+                limit?: components["parameters"]["Limit"];
+            };
             header?: never;
             path: {
                 id: string;
@@ -17271,13 +17355,19 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description عملیات موفق */
+            /** @description نمای فقط‌خواندنی سفارش برای کارکنان مجاز */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["StaffOrderReadTimelineResponse"];
+                };
             };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getAdminOrdersIdAllowedActions: {
@@ -17291,13 +17381,19 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description عملیات موفق */
+            /** @description نمای فقط‌خواندنی سفارش برای کارکنان مجاز */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["StaffOrderReadActionsResponse"];
+                };
             };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     postAdminOrdersIdConfirm: {
